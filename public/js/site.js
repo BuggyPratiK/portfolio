@@ -198,8 +198,23 @@
   { const gl = all('.post .gl'), rail = all('#rail i'), read = () => { if (page !== 'proof') return; const H = innerHeight; let at = 0; gl.forEach((e, i) => { const r = e.closest('.post').getBoundingClientRect(); if (r.top < H * .45) at = i; const p = Math.max(0, Math.min(1, (H * .62 - r.top) / Math.min(r.height * .9, H * .8))), w = Math.round((150 + 550 * p) / 10) * 10; if (e.w !== w) e.style.fontWeight = rail[i].style.fontWeight = e.w = w; }); rail.forEach((e, i) => e.parentElement.classList.toggle('now', i === at)); $('rail').classList.toggle('off', $('contact').getBoundingClientRect().top < H * .75); };
     addEventListener('scroll', read, { passive: true }); addEventListener('resize', read); addEventListener('hashchange', () => setTimeout(read, 60)); setTimeout(read, 60); }
 
-  // Rest on the cloud build card and the stamp comes down again, never at quite the same angle
-  { const st = document.querySelector('.stamp'), card = st?.closest('.card'); if (card && !calm && matchMedia('(hover:hover)').matches) card.addEventListener('pointerenter', () => { const a = -6 - Math.random() * 9; st.animate([{ transform: getComputedStyle(st).transform }, { transform: `rotate(${a + 5}deg) scale(1.16)`, offset: .5, easing: 'cubic-bezier(.6,0,.9,.4)' }, { transform: `rotate(${a}deg) scale(.985)`, offset: .82 }, { transform: `rotate(${a}deg)` }], { duration: 430, easing: 'cubic-bezier(.2,.7,.3,1)' }); st.style.transform = `rotate(${a}deg)`; }); }
+  // Rest on the cloud build card and the stamp lifts, waits a moment and comes down again, never at quite the same angle.
+  // A press always finishes: coming back in the middle of one doesn't start another, so it can't stutter.
+  {
+    const st = document.querySelector('.stamp'), card = st?.closest('.card'); let press;
+    if (card && !calm && matchMedia('(hover:hover)').matches) card.addEventListener('pointerenter', () => {
+      if (press?.playState === 'running' || st.closest('.thin')) return;
+      const a = -6 - Math.random() * 9, down = `rotate(${a}deg)`, up = `rotate(${a + 4}deg) scale(1.13)`;
+      press = st.animate([
+        { transform: getComputedStyle(st).transform, easing: 'cubic-bezier(.4,0,.3,1)' },
+        { transform: up, offset: .48 },
+        { transform: up, offset: .56, easing: 'cubic-bezier(.55,0,.8,.5)' },
+        { transform: `${down} scale(.985)`, offset: .82, easing: 'cubic-bezier(.3,0,.3,1)' },
+        { transform: down },
+      ], { duration: 1150 });
+      st.style.transform = down;
+    });
+  }
 
   // For whoever opens the console
   console.log('%cPratik %cMahajan%c\n\nEach letter on the first screen is one week on GitHub. The page is plain HTML, CSS and JavaScript with no build step, so what you see in the source is all there is.\nMy email is under "Let\'s talk".', 'font:300 34px Georgia,serif', 'font:700 34px Georgia,serif', 'font:14px/1.5 Georgia,serif');
