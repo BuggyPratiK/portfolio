@@ -33,7 +33,7 @@
   <h1 id="name" aria-label="Pratik Mahajan"><span>Pratik</span> <span>Mahajan</span></h1>
   <div class="intro">
     <p>I build backends in TypeScript and Python. I live in Pune, I'm in my final year of IT, and I start applying for jobs in January.</p>
-    <div class="row"><a class="btn main" href="#projects">My projects</a><a class="btn" href="resume/Pratik-Mahajan-Resume.pdf" target="_blank" rel="noopener" data-i="file">Resume</a><a class="btn" href="https://github.com/BuggyPratiK" data-i="github">GitHub</a></div>
+    <div class="row"><a class="btn main" href="#projects">My projects</a><a class="btn" href="resume/Pratik-Mahajan-Resume.pdf" target="_blank" rel="noopener" data-cv data-i="file">Resume</a><a class="btn" href="https://github.com/BuggyPratiK" data-i="github">GitHub</a></div>
   </div>
   <div class="time">
     <div><p class="read" id="read"></p><button id="today" hidden>Back to today</button></div>
@@ -169,9 +169,15 @@
   <p>I'm looking for a first job in backend, distributed systems or DevOps.</p>
   <p class="clock" id="clock"></p>
   <div class="row"><a class="btn main" href="mailto:pratikmahajan6424@gmail.com" data-i="gmail">Email me</a><button class="btn" id="copy"><span>Copy my email</span><span>Copied</span></button></div>
-  <div class="row links"><a class="ln" href="resume/Pratik-Mahajan-Resume.pdf" target="_blank" rel="noopener" data-i="file">Resume</a><a class="ln" href="https://github.com/BuggyPratiK" data-i="github">GitHub</a><a class="ln" href="https://www.linkedin.com/in/pratik-mahajan-6819a925a/" data-i="linkedin">LinkedIn</a><a class="ln" href="https://x.com/BuggyPratiK" data-i="x" aria-label="BuggyPratiK on X">BuggyPratiK</a></div>
+  <div class="row links"><a class="ln" href="resume/Pratik-Mahajan-Resume.pdf" target="_blank" rel="noopener" data-cv data-i="file">Resume</a><a class="ln" href="https://github.com/BuggyPratiK" data-i="github">GitHub</a><a class="ln" href="https://www.linkedin.com/in/pratik-mahajan-6819a925a/" data-i="linkedin">LinkedIn</a><a class="ln" href="https://x.com/BuggyPratiK" data-i="x" aria-label="BuggyPratiK on X">BuggyPratiK</a></div>
   <footer><span class="mini" id="mini" aria-hidden="true"></span><span>Next week my name will look different.</span><span class="rights">© 2026 Pratik Mahajan. All rights reserved.</span></footer>
 </section>
+
+<!-- The resume, one whole page at a time. The picture is only fetched when this opens -->
+<dialog id="cv" aria-label="Resume">
+  <div class="bar"><a class="btn main" href="resume/Pratik-Mahajan-Resume.pdf" download>Download PDF</a><button class="btn" id="cv-zoom">Zoom in</button><a class="ln" href="resume/Pratik-Mahajan-Resume.pdf" target="_blank" rel="noopener">Open PDF</a><button class="btn" id="cv-close">Close</button></div>
+  <div class="sheet" id="cv-sheet"><img src="resume/page.webp" alt="Pratik Mahajan's resume. The PDF has the same page as text." width="1600" height="2071" loading="lazy"></div>
+</dialog>
 
 <script src="js/icons.js"></script>
 <script src="js/content.js"></script>

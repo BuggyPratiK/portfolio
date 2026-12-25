@@ -48,6 +48,20 @@
   const hush = keep => all('video:not(.peek)').forEach(v => { if (v !== keep) v.pause(); }); // one film at a time
   document.addEventListener('play', e => { if (!e.target.muted) hush(e.target); }, true);
 
+  // The resume opens on the page, whole, because a browser's own PDF view often starts with only the top half.
+  // Without scripts, or with a new-tab click, the link still leads to the PDF.
+  {
+    const cv = $('cv'), sheet = $('cv-sheet'), pic = sheet.firstElementChild, btn = $('cv-zoom');
+    const zoom = (on, x = 0, y = 0) => { // x and y: the spot on the page, from 0 to 1, that should end up in the middle
+      sheet.classList.toggle('near', on); btn.textContent = on ? 'Zoom out' : 'Zoom in';
+      sheet.scrollTo({ left: x * pic.offsetWidth - sheet.clientWidth / 2, top: y * pic.offsetHeight - sheet.clientHeight / 2, behavior: 'instant' });
+    };
+    all('[data-cv]').forEach(a => a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); hush(); cv.showModal(); zoom(false); }));
+    btn.onclick = () => zoom(!sheet.classList.contains('near'));
+    sheet.onclick = e => { if (e.target !== pic) return cv.close(); const r = pic.getBoundingClientRect(); zoom(!sheet.classList.contains('near'), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); };
+    $('cv-close').onclick = () => cv.close(); addEventListener('hashchange', () => cv.close());
+  }
+
   // Proof of work
   $('glyphs').innerHTML = POSTS.map(p => `<a href="#${p.id}"><span class="gl" aria-hidden="true">${p.g}</span>${p.t}</a>`).join('');
   $('posts').innerHTML = POSTS.map(p => `<article class="post" id="${p.id}"><div><span class="gl" aria-hidden="true">${p.g}</span></div><div><h2>${p.t}</h2><p class="by">${p.p}, <a href="${p.c}">commit ${p.c.slice(-7)}</a></p>${p.x ? p.b.replace('<pre>', `<div class="try"><div class="row" role="group" aria-label="Before or after the fix"><button class="btn" aria-pressed="true">Before</button><button class="btn" aria-pressed="false">After the fix</button></div><div class="stage" aria-hidden="true">${p.x[0]}</div><p class="tells" aria-live="polite">${p.x[1]}</p>${p.x[3] ? `<p class="note">${p.x[3]}</p>` : ''}</div><pre>`) : p.b}</div></article>`).join('');
