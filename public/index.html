@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-page="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratik Mahajan, set in type</title>
+<meta name="description" content="Backend developer in Pune, working in TypeScript and Python. Projects with architecture diagrams, bugs worth writing up, and a name that gets heavier with every week of commits.">
+<!-- Once the site has an address, og:image has to be the full one, such as https://example.com/thumb.jpg -->
+<meta property="og:type" content="website"><meta property="og:title" content="Pratik Mahajan, backend developer"><meta property="og:description" content="Backend developer in Pune, working in TypeScript and Python. Projects with architecture diagrams, bugs worth writing up, and a name that gets heavier with every week of commits."><meta property="og:image" content="thumb.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a1f27">
+<meta name="color-scheme" content="dark">
+<script>/* The page waits for its first layout, a moment, so nothing jumps */ document.documentElement.classList.add('wait'); setTimeout(() => document.documentElement.classList.remove('wait'), 2500);</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%232a1f27'/%3E%3Cpath d='M8 6h9.500a7 7 0 0 1 0 14H14.500v4H18v2.500H8V24h2.500V8.500H8zm6.500 2.500v9h2.500a4.500 4.500 0 0 0 0-9z' fill='%23c6cd98' fill-rule='evenodd'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/montagu-slab.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<noscript><style>.time,#yours,.skills,.proofs,.door,.score,.cases,.card .win,main[hidden] .win,.how,.part:has(input),.part:has([id]:empty),main[data-page=proof]{display:none!important}main[hidden]:not([data-page=resume],[data-page=proof]){display:block!important}</style></noscript>
+</head>
+<body data-page="home">
+
+<button class="skip" id="skip">Skip the menu</button>
+<nav aria-label="Main">
+  <a class="me" href="#home">Pratik Mahajan</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#proof">Proof of work</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- Home -->
+<main data-page="home">
+
+<section class="hero" id="home">
+  <h1 id="name" aria-label="Pratik Mahajan"><span>Pratik</span> <span>Mahajan</span></h1>
+  <div class="intro">
+    <p>I build backends in TypeScript and Python. I live in Pune, I'm in my final year of IT, and I start applying for jobs in January.</p>
+    <div class="row"><a class="btn main" href="#projects">My projects</a><a class="btn" href="resume/Pratik-Mahajan-Resume.pdf" target="_blank" rel="noopener" data-i="file">Resume</a><a class="btn" href="https://github.com/BuggyPratiK" data-i="github">GitHub</a></div>
+  </div>
+  <div class="time">
+    <div><p class="read" id="read"></p><button id="today" hidden>Back to today</button></div>
+    <div id="strip" tabindex="0" role="slider" aria-label="Pick thirteen weeks and see how the name looked" aria-valuemin="0" aria-valuemax="40" aria-valuenow="40"></div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <h2>Projects</h2>
+
+  <article class="card" data-card="syncro" data-cap="S">
+    <figure><div class="win" data-trailer="syncro" data-cap="S"></div></figure>
+    <div class="about">
+      <h3><a href="#syncro" tabindex="-1">Syncro</a></h3>
+      <p>Posts GitHub pushes and pull requests to your team's Discord. It runs on AWS, and only wakes up when somebody pushes.</p>
+      <p class="fact">TypeScript, 960+ tests</p>
+      <div class="row"><a class="btn" href="#syncro" aria-label="View details of Syncro">View details</a><a class="ln" href="https://github.com/BuggyPratiK/Syncro" data-i="github">GitHub</a></div>
+    </div>
+  </article>
+
+  <article class="card" data-card="boomstack" data-cap="B">
+    <figure><div class="win" data-trailer="boomstack" data-cap="B"></div></figure>
+    <div class="about">
+      <h3><a href="#boomstack" tabindex="-1">BOOM STACK</a></h3>
+      <p>A Python CLI that reads an npm package without running it, then allows, warns or blocks the install. It can check a file from PyPI too. Two of us built it.</p>
+      <p class="fact">Python, 2,000+ tests</p>
+      <div class="row"><a class="btn" href="#boomstack" aria-label="View details of BOOM STACK">View details</a><a class="ln" href="https://boom-stack.vercel.app" data-i="live">Live</a><a class="ln" href="https://github.com/spongebob2005/BoomStack" data-i="github">GitHub</a></div>
+    </div>
+  </article>
+
+  <article class="card" data-card="cloud-build" data-cap="C">
+    <div class="seal">
+      <svg class="stamp" viewBox="0 0 240 240" role="img" aria-label="Stamp: cloud build system, in progress">
+        <defs><path id="arcT" d="M42 120a78 78 0 0 1 156 0"/><path id="arcB" d="M29 120a91 91 0 0 0 182 0"/></defs>
+        <circle cx="120" cy="120" r="108"/><circle cx="120" cy="120" r="101" class="thin"/><path class="thin" d="M55 92A71 71 0 0 1 185 92M55 148A71 71 0 0 0 185 148"/>
+        <text class="ring"><textPath href="#arcT" startOffset="50%" text-anchor="middle">Cloud build system</textPath></text>
+        <text class="ring"><textPath href="#arcB" startOffset="50%" text-anchor="middle">Pune, India</textPath></text>
+        <text class="mid" x="120" y="132" text-anchor="middle">In progress</text>
+      </svg>
+    </div>
+    <div class="about">
+      <h3><a href="#cloud-build" tabindex="-1">Cloud build system</a></h3>
+      <p>Push code, have it built in its own container, and watch the logs while it runs.</p>
+      <div class="row"><a class="btn" href="#cloud-build" aria-label="View details of the cloud build system">View details</a></div>
+    </div>
+  </article>
+</section>
+
+<section class="year" id="activity">
+  <div class="top"><h2><span id="total">357</span> contributions in a year</h2><a class="ln" href="https://github.com/BuggyPratiK" data-i="github">BuggyPratiK</a></div>
+  <div id="graph"></div>
+  <div class="under"><p id="frame-read" aria-live="polite"></p><p><span id="best"></span> <span id="saved"></span></p></div>
+  <form class="yours" id="yours">
+    <div><label for="who">Weigh your own GitHub name</label><div class="row"><input id="who" value="BuggyPratiK" maxlength="39" spellcheck="false" autocomplete="off" autocapitalize="off" enterkeyhint="go"><button class="btn">Weigh it</button></div><p id="who-say" aria-live="polite"></p><button type="button" id="keep" hidden>Save it as a picture</button></div>
+    <p id="who-name" aria-hidden="true"></p>
+  </form>
+</section>
+
+<section class="skills" id="skills">
+  <div class="top"><div><h2>What I work with</h2><p id="skill-read" aria-live="polite"></p></div>
+  <div class="row" id="use" role="group" aria-label="Show the skills used in a project"><button class="btn" data-k="" aria-pressed="true">Everything</button><button class="btn" data-k="s" aria-pressed="false" aria-label="Used in Syncro">Syncro</button><button class="btn" data-k="b" aria-pressed="false" aria-label="Used in BOOM STACK">BOOM STACK</button><button class="btn" data-k="c" aria-pressed="false" aria-label="For the cloud build system">Cloud build</button></div></div>
+  <dl id="list"></dl>
+</section>
+
+<section class="proofs">
+  <div class="top"><div><h2>Proof of work</h2><p>Six bugs, each with the character I remember it by.</p></div></div>
+  <div id="glyphs"></div>
+</section>
+</main>
+
+<!-- Syncro -->
+<main data-page="syncro" data-cap="S" hidden>
+<header><a class="back" href="#projects">All projects</a><h1>Syncro</h1><p class="lead">Somebody pushes a commit or opens a pull request, and it turns up in the team's Discord.</p>
+<div class="row"><a class="ln" href="https://github.com/BuggyPratiK/Syncro" data-i="github">GitHub</a></div></header>
+<figure class="film-row"><div class="win" data-trailer="syncro" data-cap="S"></div><figcaption><dl class="facts"><div><dt>My part</dt><dd>All of it</dd></div><div><dt>Built with</dt><dd>TypeScript, AWS Lambda, DynamoDB, API Gateway, CDK, React</dd></div><div><dt>Tests</dt><dd>960+</dd></div><div><dt>Now</dt><dd>Getting ready to launch</dd></div></dl><p>One push, slowed down: from the webhook to the message in Discord.</p></figcaption></figure>
+<section class="part"><h2>What it is</h2><div><p>A GitHub App I'm building on my own. It runs on AWS Lambda and keeps everything it knows in one DynamoDB table. When nobody is pushing, nothing is running, so it costs close to nothing to leave on.</p><p>Sending the message was the easy part. Most of the work is in keeping teams apart, keeping their Discord addresses encrypted, and making sure one flood of requests can't run up the bill.</p></div></section>
+<section class="wide how"><div class="top"><h2>How it fits together</h2><p>Heavy names are code I wrote. Thin ones are services it leans on.</p></div><div data-map="syncro"></div></section>
+<section class="part tall"><h2>When Discord is down</h2><div><p>GitHub writes down a failed webhook and moves on. So a small job checks every ten minutes for what failed and has it sent again, five times at most. It waits longer before each one.</p>
+<p class="waits" role="img" aria-label="The five waits: 5 minutes, 30 minutes, 2 hours, 6 hours, 12 hours"><span style="font-weight:100">5 min</span><span style="font-weight:240">30 min</span><span style="font-weight:400">2 hours</span><span style="font-weight:550">6 hours</span><span style="font-weight:700">12 hours</span></p></div></section>
+<section class="part"><h2>When somebody floods it</h2><div><p>AWS has no hard limit on spending, and it bills fake requests like real ones. That's why the door is so narrow: two requests a second, and twenty at once at most. One busy hour sends an alert, and three in a row shut the door.</p>
+  <div class="door" id="door">
+    <div class="row"><button class="btn" id="knock">Send a webhook</button><p id="door-say" aria-live="polite"></p></div>
+    <div id="lane"></div>
+    <p class="tally"><span><b id="let-in">0</b> let in</span> <span><b id="sent-off">0</b> turned away</span></p>
+  </div></div></section>
+<section class="part"><h2>What it can't promise</h2><div><p>If Discord accepts a message and its reply gets lost on the way back, the same message can arrive twice. It's rare, but I know it's there.</p></div></section>
+<section class="part"><h2>Where it stands</h2><div><p>The code is open under AGPL-3.0. Slack and Telegram have a place in it but don't send anything yet.</p></div></section>
+<section class="part"><h2>Bugs I wrote up</h2><div class="rel" data-rel="Syncro"></div></section>
+<a class="next" href="#boomstack" data-cap="B"><span>Next project</span><b>BOOM STACK</b></a>
+</main>
+
+<!-- BOOM STACK -->
+<main data-page="boomstack" data-cap="B" hidden>
+<header><a class="back" href="#projects">All projects</a><h1>BOOM STACK</h1><p class="lead">Installing a package can run code you've never read. BOOM STACK reads it first.</p>
+<div class="row"><a class="ln" href="https://boom-stack.vercel.app" data-i="live">Live</a><a class="ln" href="https://github.com/spongebob2005/BoomStack" data-i="github">GitHub</a></div></header>
+<figure class="film-row"><div class="win" data-trailer="boomstack" data-cap="B"></div><figcaption><dl class="facts"><div><dt>My part</dt><dd>The scanner. My teammate built the website</dd></div><div><dt>Built with</dt><dd>Python, Click, tree-sitter, OSV, pytest</dd></div><div><dt>Tests</dt><dd>2,000+</dd></div><div><dt>Now</dt><dd>A working prototype. npm in full, PyPI in part</dd></div></dl></figcaption></figure>
+<section class="part"><h2>How it decides</h2><div><p>It looks up the exact version on a public list of known malicious packages. If it's there, nothing gets downloaded. If it isn't, the scanner checks the file is the one npm says it is and reads it in memory, without running any of it.</p><p>Install scripts, disguised code and names that sit one letter from a famous package all add to a score. The score decides whether you can install it.</p></div></section>
+<section class="wide how"><div class="top"><h2>How an npm scan runs</h2><p>Heavy names are the scanner. Thin ones are other people's services.</p></div><div data-map="boomstack"></div></section>
+<section class="wide"><h2>What it tells you</h2></section>
+<div class="score" id="score">
+  <p class="verdict" aria-hidden="true"><span id="word">Warn</span><span id="num">0.49</span></p>
+  <div id="wedge" tabindex="0" role="slider" aria-label="Risk score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="49"></div>
+  <div class="row" id="scans" role="group" aria-label="Real scans"></div>
+  <p id="score-say" aria-live="polite"></p>
+  <pre id="report" tabindex="0" aria-label="The scanner's own report"></pre>
+</div>
+<section class="part tall"><h2>One letter off</h2><div><label for="pkg">Type a package name</label><input id="pkg" value="expresz" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="18">
+<p class="typo" id="typo" aria-hidden="true"></p><p id="typo-say" aria-live="polite"></p><p class="fine">A small copy of one check, with 24 names. The real one compares against 430.</p></div></section>
+<section class="part"><h2>Who did what</h2><div><p>It's our final-year project, and two of us wrote it. The Python scanner is mine, so everything that touches the package. <a href="https://github.com/spongebob2005">My teammate</a> built the website.</p></div></section>
+<section class="part"><h2>Where it stands</h2><div><p>npm packages get the full check. For a file from PyPI it checks known malware, the hash and the release history, but it doesn't read Python code yet, so the best answer there is Warn.</p><p>It checks the package you name, not the ones that package pulls in. The score limits are still placeholders, because we haven't tested it on a proper set of real malicious packages yet.</p></div></section>
+<section class="part"><h2>Bugs I wrote up</h2><div class="rel" data-rel="BOOM STACK"></div></section>
+<a class="next light" href="#cloud-build" data-cap="C"><span>Next project</span><b>Cloud build system</b></a>
+</main>
+
+<!-- Cloud build system -->
+<main data-page="cloud-build" data-cap="C" hidden>
+<header><a class="back" href="#projects">All projects</a><h1 class="light">Cloud build system</h1><p class="lead">Push code, have it built in its own container, and watch the logs line by line while it runs.</p></header>
+<section class="wide how"><div class="top"><h2>How it's laid out</h2></div><div data-map="cloud"></div></section>
+<section class="part"><h2>What goes into it</h2><div class="uses" data-uses="c"></div></section>
+<section class="part"><h2>Where it stands</h2><div><p>In progress.</p></div></section>
+<a class="next" href="#syncro" data-cap="S"><span>Next project</span><b>Syncro</b></a>
+</main>
+
+<!-- Proof of work -->
+<main data-page="proof" hidden>
+<header><h1>Proof of work</h1><p class="lead">Six bugs from Syncro and BOOM STACK: what broke, why, and what I changed.</p><div class="rail" id="rail" role="navigation" aria-label="Write-ups"></div></header>
+<div id="posts"></div>
+</main>
+
+<!-- Every page -->
+<section class="contact" id="contact" aria-labelledby="talk">
+  <h2 id="talk">Let's talk</h2>
+  <p>I'm looking for a first job in backend, distributed systems or DevOps.</p>
+  <p class="clock" id="clock"></p>
+  <div class="row"><a class="btn main" href="mailto:pratikmahajan6424@gmail.com" data-i="gmail">Email me</a><button class="btn" id="copy"><span>Copy my email</span><span>Copied</span></button></div>
+  <div class="row links"><a class="ln" href="resume/Pratik-Mahajan-Resume.pdf" target="_blank" rel="noopener" data-i="file">Resume</a><a class="ln" href="https://github.com/BuggyPratiK" data-i="github">GitHub</a><a class="ln" href="https://www.linkedin.com/in/pratik-mahajan-6819a925a/" data-i="linkedin">LinkedIn</a><a class="ln" href="https://x.com/BuggyPratiK" data-i="x" aria-label="BuggyPratiK on X">BuggyPratiK</a></div>
+  <footer><span class="mini" id="mini" aria-hidden="true"></span><span>Next week my name will look different.</span><span class="rights">© 2026 Pratik Mahajan. All rights reserved.</span></footer>
+</section>
+
+<script src="js/icons.js"></script>
+<script src="js/content.js"></script>
+<script src="js/diagram.js"></script>
+<script src="js/name.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

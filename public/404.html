@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nothing here, Pratik Mahajan</title>
+<meta name="theme-color" content="#2a1f27">
+<style>
+@font-face{font-family:"Montagu Slab";src:url(/fonts/montagu-slab.woff2) format("woff2");font-weight:100 700;font-display:swap}
+body{margin:0;min-height:100svh;box-sizing:border-box;padding:clamp(20px,4.4vw,72px);display:flex;flex-direction:column;justify-content:center;background:#2a1f27;color:#ecdfd3;font:340 18px/1.62 "Montagu Slab",Rockwell,Georgia,serif}
+h1{margin:0 0 .3em;font-size:clamp(44px,11vw,180px);line-height:1;font-weight:100;letter-spacing:-.03em;overflow-wrap:anywhere}
+p{margin:0;max-width:46ch}a{color:#c6cd98;text-underline-offset:.24em;text-decoration-thickness:1px}a:hover{font-weight:600}
+</style>
+</head>
+<body>
+<h1 id="path">404</h1>
+<p>Nothing was ever pushed to this address, so it weighs nothing. <a href="/">Go to the first page</a></p>
+<script>
+  // The address somebody tried, in the thinnest weight there is
+  const p = decodeURIComponent(location.pathname).split('/').filter(Boolean).pop(); if (p && p !== '404.html') document.getElementById('path').textContent = p.slice(0, 40);
+</script>
+</body>
+</html>
