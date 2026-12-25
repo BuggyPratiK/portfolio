@@ -3,6 +3,12 @@
   "name": "portfolio",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "pratikdev.me", "custom_domain": true }],
+  // One address only, so visits and search results aren't split between two
+  "workers_dev": false,
+  "preview_urls": false,
+  // Without this, the local server takes the name of the route above, and /stats asks for HTTPS there too
+  "dev": { "host": "localhost:8787" },
   "assets": {
     "directory": "public",
     "binding": "ASSETS",

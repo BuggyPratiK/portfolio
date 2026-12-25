@@ -59,6 +59,12 @@ function givenPassword(request) {
 }
 
 async function showStats(request, env) {
+  // Basic auth sends the password readable, so it is never asked for without encryption
+  const url = new URL(request.url);
+  if (url.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(url.hostname)) {
+    url.protocol = 'https:';
+    return reply(308, { location: url.href, 'cache-control': 'no-store' });
+  }
   if (request.method !== 'GET') return reply(405, { allow: 'GET' });
   const headers = { 'cache-control': 'no-store', 'x-robots-tag': 'noindex' };
   // Without a password set, the page stays closed instead of open

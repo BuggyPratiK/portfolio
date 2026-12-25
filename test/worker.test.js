@@ -71,6 +71,12 @@ test('stats need the right password', async () => {
   assert.equal((await stats('correct:horse')).status, 429);
 });
 
+test('stats never ask for the password without encryption', async () => {
+  const response = await worker.fetch(new Request(`${SITE.replace('https', 'http')}/stats`), env);
+  assert.equal(response.status, 308);
+  assert.equal(response.headers.get('location'), `${SITE}/stats`);
+});
+
 test('stats stay closed when no password is set', async () => {
   delete env.STATS_PASSWORD;
   assert.equal((await stats('')).status, 503);
