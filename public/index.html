@@ -50,7 +50,7 @@
       <h3><a href="#syncro" tabindex="-1">Syncro</a></h3>
       <p>Posts GitHub pushes and pull requests to your team's Discord. It runs on AWS, and only wakes up when somebody pushes.</p>
       <p class="fact">TypeScript, 960+ tests</p>
-      <div class="row"><a class="btn" href="#syncro" aria-label="View details of Syncro">View details</a><a class="ln" href="https://github.com/BuggyPratiK/Syncro" data-i="github">GitHub</a></div>
+      <div class="row"><a class="btn" href="#syncro" aria-label="View details of Syncro">View details</a><a class="ln" href="https://syncro.pratikdev.me" data-i="live">Live</a><a class="ln" href="https://github.com/BuggyPratiK/Syncro" data-i="github">GitHub</a></div>
     </div>
   </article>
 
@@ -107,8 +107,8 @@
 <!-- Syncro -->
 <main data-page="syncro" data-cap="S" hidden>
 <header><a class="back" href="#projects">All projects</a><h1>Syncro</h1><p class="lead">Somebody pushes a commit or opens a pull request, and it turns up in the team's Discord.</p>
-<div class="row"><a class="ln" href="https://github.com/BuggyPratiK/Syncro" data-i="github">GitHub</a></div></header>
-<figure class="film-row"><div class="win" data-trailer="syncro" data-cap="S"></div><figcaption><dl class="facts"><div><dt>My part</dt><dd>All of it</dd></div><div><dt>Built with</dt><dd>TypeScript, AWS Lambda, DynamoDB, API Gateway, CDK, React</dd></div><div><dt>Tests</dt><dd>960+</dd></div><div><dt>Now</dt><dd>Getting ready to launch</dd></div></dl><p>One push, slowed down: from the webhook to the message in Discord.</p></figcaption></figure>
+<div class="row"><a class="ln" href="https://syncro.pratikdev.me" data-i="live">Live</a><a class="ln" href="https://github.com/BuggyPratiK/Syncro" data-i="github">GitHub</a></div></header>
+<figure class="film-row"><div class="win" data-trailer="syncro" data-cap="S"></div><figcaption><dl class="facts"><div><dt>My part</dt><dd>All of it</dd></div><div><dt>Built with</dt><dd>TypeScript, AWS Lambda, DynamoDB, API Gateway, CDK, React</dd></div><div><dt>Tests</dt><dd>960+</dd></div><div><dt>Now</dt><dd>Live</dd></div></dl><p>One push, slowed down: from the webhook to the message in Discord.</p></figcaption></figure>
 <section class="part"><h2>What it is</h2><div><p>A GitHub App I'm building on my own. It runs on AWS Lambda and keeps everything it knows in one DynamoDB table. When nobody is pushing, nothing is running, so it costs close to nothing to leave on.</p><p>Sending the message was the easy part. Most of the work is in keeping teams apart, keeping their Discord addresses encrypted, and making sure one flood of requests can't run up the bill.</p></div></section>
 <section class="wide how"><div class="top"><h2>How it fits together</h2><p>Heavy names are code I wrote. Thin ones are services it leans on.</p></div><div data-map="syncro"></div></section>
 <section class="part tall"><h2>When Discord is down</h2><div><p>GitHub writes down a failed webhook and moves on. So a small job checks every ten minutes for what failed and has it sent again, five times at most. It waits longer before each one.</p>
