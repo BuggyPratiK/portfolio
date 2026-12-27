@@ -58,7 +58,7 @@
     <figure><div class="win" data-trailer="boomstack" data-cap="B"></div></figure>
     <div class="about">
       <h3><a href="#boomstack" tabindex="-1">BOOM STACK</a></h3>
-      <p>A Python CLI that reads an npm package without running it, then allows, warns or blocks the install. It can check a file from PyPI too. Two of us built it.</p>
+      <p>A Python CLI that reads a package from npm or PyPI without running it, then allows, warns or blocks the install. Two of us built it.</p>
       <p class="fact">Python, 2,000+ tests</p>
       <div class="row"><a class="btn" href="#boomstack" aria-label="View details of BOOM STACK">View details</a><a class="ln" href="https://boom-stack.vercel.app" data-i="live">Live</a><a class="ln" href="https://github.com/spongebob2005/BoomStack" data-i="github">GitHub</a></div>
     </div>
@@ -129,8 +129,8 @@
 <main data-page="boomstack" data-cap="B" hidden>
 <header><a class="back" href="#projects">All projects</a><h1>BOOM STACK</h1><p class="lead">Installing a package can run code you've never read. BOOM STACK reads it first.</p>
 <div class="row"><a class="ln" href="https://boom-stack.vercel.app" data-i="live">Live</a><a class="ln" href="https://github.com/spongebob2005/BoomStack" data-i="github">GitHub</a></div></header>
-<figure class="film-row"><div class="win" data-trailer="boomstack" data-cap="B"></div><figcaption><dl class="facts"><div><dt>My part</dt><dd>The scanner. My teammate built the website</dd></div><div><dt>Built with</dt><dd>Python, Click, tree-sitter, OSV, pytest</dd></div><div><dt>Tests</dt><dd>2,000+</dd></div><div><dt>Now</dt><dd>A working prototype. npm in full, PyPI in part</dd></div></dl></figcaption></figure>
-<section class="part"><h2>How it decides</h2><div><p>It looks up the exact version on a public list of known malicious packages. If it's there, nothing gets downloaded. If it isn't, the scanner checks the file is the one npm says it is and reads it in memory, without running any of it.</p><p>Install scripts, disguised code and names that sit one letter from a famous package all add to a score. The score decides whether you can install it.</p></div></section>
+<figure class="film-row"><div class="win" data-trailer="boomstack" data-cap="B"></div><figcaption><dl class="facts"><div><dt>My part</dt><dd>The scanner and the install gates</dd></div><div><dt>Built with</dt><dd>Python, Click, tree-sitter, OSV, pytest</dd></div><div><dt>Tests</dt><dd>2,000+</dd></div><div><dt>Now</dt><dd>A working prototype, for npm and PyPI</dd></div></dl></figcaption></figure>
+<section class="part"><h2>How it decides</h2><div><p>It looks up the exact version on a public list of known malicious packages. If it's there, nothing gets downloaded. If it isn't, the scanner checks the file is the one the registry says it is and reads it in memory, without running any of it.</p><p>Install scripts, disguised code and names that sit one letter from a famous package all add to a score. The score decides whether you can install it.</p></div></section>
 <section class="wide how"><div class="top"><h2>How an npm scan runs</h2><p>Heavy names are the scanner. Thin ones are other people's services.</p></div><div data-map="boomstack"></div></section>
 <section class="wide"><h2>What it tells you</h2></section>
 <div class="score" id="score">
@@ -141,9 +141,12 @@
   <pre id="report" tabindex="0" aria-label="The scanner's own report"></pre>
 </div>
 <section class="part tall"><h2>One letter off</h2><div><label for="pkg">Type a package name</label><input id="pkg" value="expresz" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="18">
-<p class="typo" id="typo" aria-hidden="true"></p><p id="typo-say" aria-live="polite"></p><p class="fine">A small copy of one check, with 24 names. The real one compares against 430.</p></div></section>
-<section class="part"><h2>Who did what</h2><div><p>It's our final-year project, and two of us wrote it. The Python scanner is mine, so everything that touches the package. <a href="https://github.com/spongebob2005">My teammate</a> built the website.</p></div></section>
-<section class="part"><h2>Where it stands</h2><div><p>npm packages get the full check. For a file from PyPI it checks known malware, the hash and the release history, but it doesn't read Python code yet, so the best answer there is Warn.</p><p>It checks the package you name, not the ones that package pulls in. The score limits are still placeholders, because we haven't tested it on a proper set of real malicious packages yet.</p></div></section>
+<p class="typo" id="typo" aria-hidden="true"></p><p id="typo-say" aria-live="polite"></p><p class="fine">A small copy of one check, with 24 names. The real one compares against 430 from npm and 597 from PyPI.</p></div></section>
+<section class="part"><h2>When it's a Python package</h2><div><p>A Python package can run code before you ever use it: when pip builds it, when Python starts, and when you import it. So the scanner works out which files run at those moments, and what they do counts the most. Compiled code is the part it can't read.</p></div></section>
+<section class="part"><h2>What pip brings along</h2><div><p>One package usually pulls in others. Before a pip install, it asks pip for the whole list and scans every package on it. One bad answer holds up the whole install.</p><p>If it goes ahead, pip may only use the exact files that were scanned. Afterwards the scanner looks at what was really installed, and the run fails if anything else changed.</p></div></section>
+<section class="part"><h2>When an app talks to an AI</h2><div><p>There's also a small gateway that runs on your own machine. An app sends its AI calls through it, and passwords and personal data are swapped for placeholders before they leave. The answer gets the real values back.</p><p>It only protects apps that are pointed at it, and it can miss things without a fixed shape, such as names.</p></div></section>
+<section class="part"><h2>Who did what</h2><div><p>It's our final-year project, and two of us wrote it. The scanner and the install gates are mine. <a href="https://github.com/spongebob2005">My teammate</a> built the website, the AI gateway and the test on real packages.</p></div></section>
+<section class="part"><h2>Where it stands</h2><div><p>We tried it on 2,317 real packages, malicious and harmless ones. It still misses many of the malicious ones, so an Allow is a hint and not a promise. <a href="https://github.com/spongebob2005/BoomStack/blob/main/docs/evaluation.md">All the numbers are in the repository.</a></p><p>With npm it scans the package you name, but not yet the ones that package pulls in. The score limits are still set by hand.</p></div></section>
 <section class="part"><h2>Bugs I wrote up</h2><div class="rel" data-rel="BOOM STACK"></div></section>
 <a class="next light" href="#cloud-build" data-cap="C"><span>Next project</span><b>Cloud build system</b></a>
 </main>
@@ -184,5 +187,6 @@
 <script src="js/diagram.js"></script>
 <script src="js/name.js"></script>
 <script src="js/site.js"></script>
+<script src="js/scroll.js"></script>
 </body>
 </html>

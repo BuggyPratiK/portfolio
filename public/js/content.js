@@ -4,7 +4,7 @@
 // "note" is the line under the window. Leave a project out and its window says "Trailer soon".
 const TRAILERS = {
   syncro: { video: 'video/syncro.mp4', poster: 'video/syncro.jpg', alt: 'A frame from the Syncro trailer: a push passes under a gate, with the words Signed, or stopped.', length: '36 seconds', peek: 'video/syncro-peek.mp4' },
-  boomstack: { video: 'video/boomstack.mp4', poster: 'video/boomstack.jpg', alt: 'A frame from the BOOM STACK trailer: the logo, and the words Stop it before it runs.', length: '98 seconds', note: 'The trailer shows the whole idea, with an early version in the terminal. Today npm packages get the full check and PyPI files a lighter one. Shadow AI is still in development.', peek: 'video/boomstack-peek.mp4' },
+  boomstack: { video: 'video/boomstack.mp4', poster: 'video/boomstack.jpg', alt: 'A frame from the BOOM STACK trailer: the logo, and the words Stop it before it runs.', length: '98 seconds', note: 'The trailer shows the whole idea, with an early version in the terminal. The scanner has grown since, and the AI part now works for apps that send their calls through it.', peek: 'video/boomstack-peek.mp4' },
 };
 
 // Three real scans. "report" is copied from docs/demo.md in the BoomStack repository, with lines left out where it says "...".

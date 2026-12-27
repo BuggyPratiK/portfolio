@@ -21,6 +21,7 @@ In `public/`:
 - `js/name.js`: the name, the strip under it, the year graph and "Weigh your own GitHub name"
 - `js/diagram.js`: the architecture diagrams
 - `js/site.js`: pages, menu and small controls
+- `js/scroll.js`: soft scrolling for the mouse wheel and the touchpad
 
 The rest:
 
