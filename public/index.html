@@ -99,7 +99,7 @@
 </section>
 
 <section class="proofs">
-  <div class="top"><div><h2>Proof of work</h2><p>Six bugs, each with the character I remember it by.</p></div></div>
+  <div class="top"><div><h2>Proof of work</h2><p>Six bugs, each with the character I remember it by.</p></div><a class="btn" href="#decisions">Design decisions</a></div>
   <div id="glyphs"></div>
 </section>
 </main>
@@ -121,6 +121,7 @@
   </div></div></section>
 <section class="part"><h2>What it can't promise</h2><div><p>If Discord accepts a message and its reply gets lost on the way back, the same message can arrive twice. It's rare, but I know it's there.</p></div></section>
 <section class="part"><h2>Where it stands</h2><div><p>The code is open under AGPL-3.0. Slack and Telegram have a place in it but don't send anything yet.</p></div></section>
+<section class="part"><h2>Why it's built this way</h2><div><p><a href="#decisions">Six design decisions</a>, and what each one costs.</p></div></section>
 <section class="part"><h2>Bugs I wrote up</h2><div class="rel" data-rel="Syncro"></div></section>
 <a class="next" href="#boomstack" data-cap="B"><span>Next project</span><b>BOOM STACK</b></a>
 </main>
@@ -147,6 +148,7 @@
 <section class="part"><h2>When an app talks to an AI</h2><div><p>There's also a small gateway that runs on your own machine. An app sends its AI calls through it, and passwords and personal data are swapped for placeholders before they leave. The answer gets the real values back.</p><p>It only protects apps that are pointed at it, and it can miss things without a fixed shape, such as names.</p></div></section>
 <section class="part"><h2>Who did what</h2><div><p>It's our final-year project, and two of us wrote it. The scanner and the install gates are mine. <a href="https://github.com/spongebob2005">My teammate</a> built the website, the AI gateway and the test on real packages.</p></div></section>
 <section class="part"><h2>Where it stands</h2><div><p>We tried it on 2,317 real packages, malicious and harmless ones. It still misses many of the malicious ones, so an Allow is a hint and not a promise. <a href="https://github.com/spongebob2005/BoomStack/blob/main/docs/evaluation.md">All the numbers are in the repository.</a></p><p>With npm it scans the package you name, but not yet the ones that package pulls in. The score limits are still set by hand.</p></div></section>
+<section class="part"><h2>Why it's built this way</h2><div><p><a href="#decisions">Six design decisions</a>, and what each one costs.</p></div></section>
 <section class="part"><h2>Bugs I wrote up</h2><div class="rel" data-rel="BOOM STACK"></div></section>
 <a class="next light" href="#cloud-build" data-cap="C"><span>Next project</span><b>Cloud build system</b></a>
 </main>
@@ -164,6 +166,17 @@
 <main data-page="proof" hidden>
 <header><h1>Proof of work</h1><p class="lead">Six bugs from Syncro and BOOM STACK: what broke, why, and what I changed.</p><div class="rail" id="rail" role="navigation" aria-label="Write-ups"></div></header>
 <div id="posts"></div>
+</main>
+
+<!-- Design decisions -->
+<main data-page="decisions" hidden>
+<header><h1>Design decisions</h1><p class="lead">Six choices from Syncro and BOOM STACK, why I made them, and what each one costs. Heavy is what I built. Thin is the other way to do it.</p></header>
+<section class="part pick"><div><h2><b>A claim that expires</b> <span>over a lock that stays</span></h2><p class="by">Syncro. Idempotency, leases</p></div><div><p>GitHub can send the same webhook twice, so each delivery is claimed in DynamoDB before anything else happens. But a Lambda can die halfway, and a claim that never ends would lose that message for good. So the claim runs out after 60 seconds, four times as long as the Lambda may run.</p><p><b>The cost.</b> After a crash, nobody can pick that message up for a minute.</p><div class="row"><a class="ln" href="https://github.com/BuggyPratiK/Syncro/blob/172955599544a1f01cf7a7496961712a03913e0c/src/db/operations/delivery.ops.ts" data-i="github">The claim</a></div></div></section>
+<section class="part pick"><div><h2><b>GitHub's own list</b> <span>over a queue of my own</span></h2><p class="by">Syncro. Failure recovery, retries with backoff</p></div><div><p>When a message fails, Syncro doesn't store it for later. It reads GitHub's list of deliveries and asks for the failed ones again. That list also has the webhooks that never reached my code, and a queue behind my code would never see those.</p><p><b>The cost.</b> It only looks back 24 hours, and a failed message waits at least five minutes.</p><div class="row"><a class="ln" href="https://github.com/BuggyPratiK/Syncro/blob/172955599544a1f01cf7a7496961712a03913e0c/src/recovery/redeliver.ts" data-i="github">The recovery job</a></div></div></section>
+<section class="part pick"><div><h2><b>One table</b> <span>over a table for each kind of thing</span></h2><p class="by">Syncro. Single-table design</p></div><div><p>Teams, repositories, claims and history all live in one DynamoDB table. One index serves the lists of repositories, GitHub accounts and history, so there's one thing to secure and look after.</p><p><b>The cost.</b> I had to know the questions before I chose the keys. A new kind of question may need a new index.</p><div class="row"><a class="ln" href="https://github.com/BuggyPratiK/Syncro/blob/172955599544a1f01cf7a7496961712a03913e0c/src/db/table.ts" data-i="github">The keys</a></div></div></section>
+<section class="part pick"><div><h2><b>“Not found”</b> <span>over “not yours”</span></h2><p class="by">Syncro. Multi-tenancy, strong consistency</p></div><div><p>If you ask for another team's workspace, Syncro says it doesn't exist. “That's not yours” would tell a stranger that it does. Membership is read fresh on every request, so somebody who was removed is out on their next one.</p><p><b>The cost.</b> If you really did lose access, the message doesn't say why.</p><div class="row"><a class="ln" href="https://github.com/BuggyPratiK/Syncro/blob/172955599544a1f01cf7a7496961712a03913e0c/src/tenancy/context.ts" data-i="github">The membership check</a></div></div></section>
+<section class="part pick"><div><h2><b>No, when in doubt</b> <span>over yes, to keep things moving</span></h2><p class="by">Both projects. Fail-safe defaults, rate limiting</p></div><div><p>If Syncro's dashboard can't reach its request counter, it turns the request down and doesn't skip the limit. If BOOM STACK can't finish a scan, the answer is a warning, or a block in CI. It never comes out as clean.</p><p><b>The cost.</b> When a small part breaks, people who did nothing wrong have to wait.</p><div class="row"><a class="ln" href="https://github.com/BuggyPratiK/Syncro/blob/172955599544a1f01cf7a7496961712a03913e0c/src/ratelimit/rate-limit.ts" data-i="github">The rate limiter</a><a class="ln" href="https://github.com/spongebob2005/BoomStack/blob/5247e9787ba1ec8d657adcfacc73e1e485a592c8/src/boomstack/policy/default_policy.toml" data-i="github">The policy</a></div></div></section>
+<section class="part pick"><div><h2><b>Processes</b> <span>over threads</span></h2><p class="by">BOOM STACK. Parallel work, isolation</p></div><div><p>A pip install can bring many packages, so several are scanned at once, each in a process of its own. Python's threads take turns, so they wouldn't make this faster. And a file that crashes the parser costs one scan, not all of them.</p><p><b>The cost.</b> Every process has to start up first, and its answer has to be passed back as text.</p><div class="row"><a class="ln" href="https://github.com/spongebob2005/BoomStack/blob/5247e9787ba1ec8d657adcfacc73e1e485a592c8/src/boomstack/workers.py" data-i="github">The workers</a></div></div></section>
 </main>
 
 <!-- Every page -->
