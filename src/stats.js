@@ -4,6 +4,7 @@ const NAMES = {
   boomstack: 'BOOM STACK',
   'cloud-build': 'Cloud build system',
   proof: 'Proof of work',
+  decisions: 'Design decisions',
 };
 
 const table = (caption, rows) => `<table><caption>${caption}</caption>${

@@ -7,7 +7,7 @@
     more: 'M5 3h14v18H5zM6.6 4.6v14.8h10.8V4.6zM8.6 8h6.8v1.5H8.6zm0 3.4h6.8v1.5H8.6zm0 3.4h4.4v1.5H8.6z',
   });
   const icon = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${ICONS[k]}"/></svg>`;
-  const names = { syncro: 'Syncro', boomstack: 'BOOM STACK', 'cloud-build': 'Cloud build system', proof: 'Proof of work' };
+  const names = { syncro: 'Syncro', boomstack: 'BOOM STACK', 'cloud-build': 'Cloud build system', proof: 'Proof of work', decisions: 'Design decisions' };
   const heavy = t => `<span class="w" data-t="${t}">${t}</span>`;
   all('[data-i]').forEach(e => e.insertAdjacentHTML('afterbegin', icon(e.dataset.i)));
   all('nav a').forEach(a => { a.innerHTML = heavy(a.textContent); });
@@ -15,9 +15,9 @@
   // Skills
   const parse = s => s.split(',').map(x => x.trim().split(':'));
   const OF = { s: 'Syncro', b: 'BOOM STACK', c: 'the cloud build system', p: 'this site' };
-  const skill = ([k, n, u = '']) => `<span class="sk" data-u="${u}" style="--w:${[300, 470, 620, 700][u.length]}">${k && icon(k)}${heavy(n)}</span>`; // the more projects use it, the heavier it is
+  const skill = ([k, n, u = '']) => `<span class="sk" data-u="${u}" style="--w:${[300, 470, 620, 700][u.length]}">${icon(k)}${heavy(n)}</span>`; // the more projects use it, the heavier it is
   $('list').innerHTML = Object.entries(SKILLS).map(([g, s]) => `<div><dt>${g}</dt><dd>${parse(s).map(skill).join('')}</dd></div>`).join('');
-  const RULE = 'The heavier the word, the more of my projects use it.', sayUse = (n, u) => `${n}: ${[...u].map(k => OF[k]).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`;
+  const RULE = 'The heavier the word, the more of my projects use it.', sayUse = (n, u) => `${n} is in ${[...u].map(k => OF[k]).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`;
   let hint = RULE; const told = $('skill-read'); told.textContent = hint;
   const ask = e => { const s = e.target.closest('.sk'); told.textContent = s?.dataset.u ? sayUse(s.textContent.trim(), s.dataset.u) : hint; };
   $('list').onpointerover = ask; $('list').onpointerdown = ask; $('list').onpointerleave = e => { if (e.pointerType === 'mouse') told.textContent = hint; };

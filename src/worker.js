@@ -7,7 +7,7 @@
 import { serveFilm } from './film.js';
 import { statsPage } from './stats.js';
 
-const PAGES = new Set(['home', 'syncro', 'boomstack', 'cloud-build', 'proof']);
+const PAGES = new Set(['home', 'syncro', 'boomstack', 'cloud-build', 'proof', 'decisions']);
 const BOTS = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|curl|wget|python|axios/i;
 const MAX_BODY = 200;
 
