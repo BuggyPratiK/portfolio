@@ -114,8 +114,12 @@ const GITHUB = {
   days: { '2026-01-11': 9, '2026-04-18': 2, '2026-04-19': 3, '2026-05-27': 8, '2026-09-07': 1, '2026-09-08': 3, '2026-10-03': 1, '2026-10-24': 1, '2026-10-25': 4, '2026-11-07': 1, '2026-11-08': 7, '2026-11-09': 1, '2026-11-10': 6, '2026-11-13': 18, '2026-11-14': 3, '2026-11-15': 39, '2026-11-16': 12, '2026-11-18': 33, '2026-11-19': 2, '2026-11-21': 8, '2026-11-22': 3, '2026-12-06': 2, '2026-12-07': 17, '2026-12-08': 23, '2026-12-09': 43, '2026-12-10': 26, '2026-12-23': 81 },
 };
 
-// icon : name : projects that use it (s = Syncro, b = BOOM STACK, c = planned for the cloud build system, p = this site)
+// icon : name : projects that use it (s = Syncro, b = BOOM STACK, c = planned for the cloud build system, p = this site). Ideas have no icon, so theirs is left empty
 const SKILLS = {
+  'System design': ':Event-driven architecture:s, :Serverless:s, :Multi-tenancy:s, :Infrastructure as code:s, :Plugin architecture:b, :Fail-safe defaults:sb',
+  'Distributed systems': ':Idempotency:s, :Conditional writes:s, :Retries with backoff:s, :Rate limiting:s, :Fair scheduling:s, :Failure recovery:s, :Shared deadlines:sb',
+  'Data modelling': ':Single-table design:s, :Transactions:s, :Strong consistency:s, :Cursor pagination:s, :Caching:b',
+  'Security': ':Webhook signatures:s, :Role-based access:s, :Encrypted secrets:s, :Integrity checks:b, :Static analysis:b, :Input validation:sb',
   'Languages': 'typescript:TypeScript:sc, javascript:JavaScript, python:Python:b, gnubash:Bash, cplusplus:C++, openjdk:Java',
   'Backend': 'nodedotjs:Node.js:sc, express:Express, socketdotio:WebSockets:c, jsonwebtokens:JWT:s',
   'Databases': 'amazondynamodb:DynamoDB:s, postgresql:PostgreSQL:c, mongodb:MongoDB, redis:Redis:c, cloudflare:Cloudflare D1:p',
