@@ -199,7 +199,11 @@ const Name = (() => {
   API(GITHUB.user).then(j => {
     const c = j.contributions; if (!Array.isArray(c) || !c.length) return;
     load({ total: +j.total.lastYear || 0, to: c[c.length - 1].date, days: Object.fromEntries(c.filter(x => x.count > 0).map(x => [x.date, +x.count])) });
-    $('saved').hidden = true; font.then(draw);
+    $('saved').hidden = true; font.then(draw); dispatchEvent(new Event('weighed'));
   }).catch(() => {});
-  return { draw };
+  return {
+    draw, letters: L, lines: [L.slice(0, FIRST), L.slice(FIRST)],
+    heavy: () => Math.pow(Math.log1p(weeks[52]) / Math.log1p(busiest), .9), // this week, from 0 to 1
+    moving: () => cur !== pos || held !== null || h.classList.contains('wait'),
+  };
 })();

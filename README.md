@@ -22,6 +22,9 @@ In `public/`:
 - `js/diagram.js`: the architecture diagrams
 - `js/site.js`: pages, menu and small controls
 - `js/scroll.js`: soft scrolling for the mouse wheel and the touchpad
+- `js/puppy.js`: the dot of the i, and the puppy that brings it back
+- `js/queue.js`: the messages that follow the pointer on Syncro's page
+- `js/pointer.js`: the mouse pointers, drawn like the typeface
 
 The rest:
 
