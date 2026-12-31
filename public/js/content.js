@@ -50,7 +50,7 @@ const DIAGRAMS = {
       fn: { own: 1, name: 'Webhook handler', says: 'A Lambda that checks the signature, claims the delivery, gets the line counts from GitHub and posts the message.', at: '1/3/2/5', phone: '3/1' },
       dc: { name: 'Discord', says: "The message only goes to that team's channel.", at: '1/5', phone: '4/1' },
       rj: { own: 1, name: 'Recovery job', says: 'Runs every ten minutes and asks GitHub to resend what failed.', at: '2/1', phone: '1/2' },
-      os: { own: 1, name: 'Off switch', says: 'Shuts the API down if a flood goes on for three hours.', at: '2/2', phone: '2/2' },
+      os: { own: 1, name: 'Off switch', says: 'Shuts the API down when a flood goes on for hours, or sooner if it is huge.', at: '2/2', phone: '2/2' },
       sm: { name: 'Parameter Store', says: 'Keeps the keys and Discord addresses encrypted.', at: '2/3', phone: '3/2' },
       dd: { name: 'DynamoDB', says: 'One table for claims, teams and history.', at: '2/4', phone: '4/2' },
       db: { own: 1, name: 'Dashboard', says: 'A React app where teams sign in and pick their repos and channel.', at: '2/5', phone: '5/2' },
@@ -63,7 +63,7 @@ const DIAGRAMS = {
       { name: 'Crashes halfway', on: 'gh>gw gw>fn! rj>gh', bad: 'fn', says: "The claim expires after 60 seconds, which means a run that died can't block the message forever. GitHub lists the webhook as failed, the recovery job asks for it again, and this time a new run can claim it." },
       { name: 'Discord is down', on: 'gh>gw gw>fn fn>sm fn>dd fn>dc! rj>gh', bad: 'dc', says: "The handler retries short hiccups right away. If that doesn't help, it returns an error so that GitHub lists the webhook as failed, and the recovery job gets it sent again later. It tries that up to five times over about 21 hours." },
       { name: "The keys can't be read", on: 'gh>gw gw>fn fn>sm! rj>gh', bad: 'sm', says: "Without the secret the handler can't check any signatures and has to reject everything until it can read the secret again. After that, the recovery job gets the rejected webhooks resent." },
-      { name: 'Somebody floods it', on: 'os>gw', stop: 'gw', says: 'Past two requests a second, API Gateway answers with a 429 and the handler never runs. After three busy hours in a row, an alarm shuts the API down. I turn it back on by hand, and then whatever failed in the last day gets sent again.' },
+      { name: 'Somebody floods it', on: 'os>gw', stop: 'gw', says: 'Past two requests a second, API Gateway answers with a 429 and the handler never runs. If it goes on for three hours, or gets really big, an alarm shuts the API down. I turn it back on by hand, and then whatever failed in the last day gets sent again.' },
     ],
   },
   cloud: {
@@ -86,8 +86,8 @@ const DIAGRAMS = {
       lu: { own: 1, name: 'Look up', says: 'Checks if that version is already known to be malicious.', at: '2/2', phone: '2/1' },
       dl: { own: 1, name: 'Download', says: 'Loads the file into memory, up to a size limit.', at: '2/3', phone: '3/1' },
       vf: { own: 1, name: 'Verify', says: "Compares the file with the registry's hash.", at: '2/4', phone: '4/1/5/3' },
-      rd: { own: 1, name: 'Read', says: 'Turns the JavaScript into a syntax tree without running it.', at: '2/5', phone: '5/1/6/3' },
-      ju: { own: 1, name: 'Judge', says: 'Looks at the install scripts, code, name and history.', at: '3/1', phone: '6/1/7/3' },
+      rd: { own: 1, name: 'Read', says: 'Turns the code into a syntax tree without running it.', at: '2/5', phone: '5/1/6/3' },
+      ju: { own: 1, name: 'Judge', says: 'Looks at the install scripts, code, name, history and dependencies.', at: '3/1', phone: '6/1/7/3' },
       sc: { own: 1, name: 'Score', says: 'Turns the findings into a number from 0 to 1.', at: '3/2', phone: '7/1/8/3' },
       de: { own: 1, name: 'Decide', says: 'Warns from 0.40 and blocks from 0.75.', at: '3/3', phone: '8/1/9/3' },
       go: { own: 1, name: 'Install', says: 'Only happens if you asked for it, with install scripts off.', at: '3/4', phone: '9/1' },
@@ -102,8 +102,8 @@ const DIAGRAMS = {
       { name: "OSV doesn't answer", on: 'r1>rs rs>lu ov>lu! lu>dl r2>dl dl>vf vf>rd rd>ju ju>sc sc>de de>lg lg>ev', bad: 'ov', says: "If there's a saved answer from the last seven days, it uses that. If there isn't, the scan carries on but counts as incomplete, and an incomplete scan can't end in a clean Allow. You get a warning instead, or a block in CI." },
       { name: 'A swapped file', on: 'r1>rs rs>lu ov>lu lu>dl r2>dl dl>vf vf>de de>lg lg>ev', stop: 'vf', says: "It's blocked without ever being opened, because the file doesn't match the hash that the registry published." },
       { name: 'The registry is down', on: 'r1>rs! rs>de de>lg lg>ev', bad: 'r1', says: "It couldn't check anything, and it tells you that. You get a warning, or a block if it's running in CI, but never a clean result." },
-      { name: 'It takes too long', on: 'r1>rs rs>lu ov>lu lu>dl r2>dl dl>vf vf>rd rd>ju ju>sc sc>de de>lg lg>ev', stop: 'rd', says: "After five minutes it stops collecting and judges whatever it has found so far. That makes the scan incomplete, and an incomplete scan can't pass as clean." },
-      { name: 'npm gets another file', on: 'r1>rs rs>lu ov>lu lu>dl r2>dl dl>vf vf>rd rd>ju ju>sc sc>de de>go go>np! go>lg lg>ev', bad: 'np', says: "npm downloads the package again when it installs it, and that could be a different file. That's why the scanner checks afterwards that the lockfile has the version and hash it scanned, and fails the install if it doesn't." },
+      { name: 'It takes too long', on: 'r1>rs rs>lu ov>lu lu>dl r2>dl dl>vf vf>rd rd>ju ju>sc sc>de de>lg lg>ev', stop: 'rd', says: "After five minutes (or a bit longer for a lot of Python) it stops collecting and judges whatever it has found so far. That makes the scan incomplete, and an incomplete scan can't pass as clean." },
+      { name: 'npm gets another file', on: 'r1>rs rs>lu ov>lu lu>dl r2>dl dl>vf vf>rd rd>ju ju>sc sc>de de>go go>np! go>lg lg>ev', bad: 'np', says: "npm downloads the package again, and that could be a different file. That's why it gets the hash of the scanned one and refuses anything else, and afterwards the scanner compares the installed files as well." },
     ],
   },
 };
@@ -119,7 +119,7 @@ const SKILLS = {
   'Languages': 'typescript:TypeScript:sc, javascript:JavaScript, python:Python:b, gnubash:Bash, cplusplus:C++, openjdk:Java',
   'Backend': 'nodedotjs:Node.js:sc, express:Express, socketdotio:WebSockets:c, jsonwebtokens:JWT:s',
   'Databases': 'amazondynamodb:DynamoDB:s, postgresql:PostgreSQL:c, mongodb:MongoDB, redis:Redis:c, cloudflare:Cloudflare D1:p',
-  'Cloud and DevOps': 'amazonwebservices:AWS:s, awslambda:Lambda:s, amazonapigateway:API Gateway:s, cloudflareworkers:Cloudflare Workers:p, docker:Docker:sc, githubactions:GitHub Actions:s, linux:Linux',
+  'Cloud and DevOps': 'amazonwebservices:AWS:s, awslambda:Lambda:s, amazonapigateway:API Gateway:s, cloudflareworkers:Cloudflare Workers:p, docker:Docker:sc, githubactions:GitHub Actions:sb, linux:Linux',
   'Frontend': 'react:React:s, nextdotjs:Next.js:c, tailwindcss:Tailwind CSS:s, html5:HTML:s, css3:CSS:s',
   'Tools': 'git:Git:sbc, jest:Jest:s, pytest:pytest:b, postman:Postman, prisma:Prisma, neovim:Neovim, archlinux:Arch Linux',
 };
@@ -138,7 +138,7 @@ const claimId = randomUUID();
 return oldItem(error.Item)?.claim_id === <b>claimId</b>;</pre>`},
 {id:'line-break',g:'$',t:'A $ in my regex let a line break through',p:'BOOM STACK',c:BS+'5f1a195',x:[`<code class="cmd">npm.cmd install left-pad<b class="brk" title="A line break">↵</b><span class="cut">@1.3.0 --ignore-scripts</span></code>`,
  'The name passes the check, but cmd.exe stops reading at the line break, so npm never gets the flag.', 'The check now refuses the name because it ends in a line break, so npm never starts.'],b:`
-<p>When BOOM STACK installs an npm package, it adds <code>--ignore-scripts</code> so the package can't run its own code during the install. In the command, that flag comes after the package name.</p>
+<p>When BOOM STACK installs an npm package, it adds <code>--ignore-scripts</code> so the package can't run its own code during the install. Back then, that flag came after the package name in the command.</p>
 <p>I was checking package names with a regex that ended in <code>$</code>. What I'd missed is that in Python, <code>$</code> also matches just before a line break at the end of the text, which means a name with a line break on the end still passed. That matters on Windows, because cmd.exe treats a line break as the end of the command and cuts off everything after the name, including the flag.</p>
 <p>The fix was to use <code>\\Z</code>, which only matches at the very end. I changed it everywhere a pattern checks a name, a version, a host or an npm argument.</p>
 <pre><u>- r"^[A-Za-z0-9@/._~:=+-]+$"</u>
