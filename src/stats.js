@@ -37,7 +37,7 @@ ${table('Visits', [['Today', totals.today], ['Last 7 days', totals.week], ['Last
 ${table('Page views, last 30 days', pages.map(row => [NAMES[row.page], row.views]))}
 ${table('Visits by day', days.map(row => [row.day, row.visits]))}
 </div>
-<p>Days follow the time in India. This browser is no longer counted.</p>
+<p>Days are in Indian time. Visits from this browser aren't counted anymore.</p>
 <script>
 // Whoever can open this page is the owner, whose own visits would only blur the numbers
 try { localStorage.setItem('uncounted', '1'); } catch { /* storage is switched off */ }
