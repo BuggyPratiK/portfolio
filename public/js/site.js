@@ -18,7 +18,7 @@
   const OF = { s: 'Syncro', b: 'BOOM STACK', c: 'the cloud build system', p: 'this site' };
   const skill = ([k, n, u = '']) => `<span class="sk" data-u="${u}" style="--w:${[300, 470, 620, 700][u.length]}">${icon(k)}${heavy(n)}</span>`; // the more projects use it, the heavier it is
   $('list').innerHTML = Object.entries(SKILLS).map(([g, s]) => `<div><dt>${g}</dt><dd>${parse(s).map(skill).join('')}</dd></div>`).join('');
-  const RULE = 'The heavier the word, the more of my projects use it.', sayUse = (n, u) => `${n} is in ${[...u].map(k => OF[k]).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`;
+  const RULE = 'The bolder a word is, the more of my projects use it.', sayUse = (n, u) => `${n} is used in ${[...u].map(k => OF[k]).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`;
   let hint = RULE; const told = $('skill-read'); told.textContent = hint;
   const ask = e => { const s = e.target.closest('.sk'); told.textContent = s?.dataset.u ? sayUse(s.textContent.trim(), s.dataset.u) : hint; };
   $('list').onpointerover = ask; $('list').onpointerdown = ask; $('list').onpointerleave = e => { if (e.pointerType === 'mouse') told.textContent = hint; };
@@ -26,7 +26,7 @@
     const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k;
     all('button', $('use')).forEach(x => x.setAttribute('aria-pressed', x === b)); $('list').classList.toggle('some', !!k);
     const sk = all('.sk', $('list')); sk.forEach(s => s.classList.toggle('on', !!k && !!s.dataset.u?.includes(k)));
-    hint = k ? `${OF[k][0].toUpperCase() + OF[k].slice(1)} is built with the bold ones.` : RULE; told.textContent = hint;
+    hint = k ? `The bold ones are used in ${OF[k]}.` : RULE; told.textContent = hint;
   };
   all('[data-uses]').forEach(e => { e.innerHTML = Object.values(SKILLS).flatMap(parse).filter(s => s[2]?.includes(e.dataset.uses) && s[0] !== 'git').map(skill).join(''); });
 
@@ -83,10 +83,10 @@
   }
   const pkg = $('pkg'), check = () => {
     const v = pkg.value.trim().toLowerCase(), out = $('typo'), say = $('typo-say'); out.textContent = '';
-    if (!v) { say.textContent = 'Try reakt, or axos.'; return; }
+    if (!v) { say.textContent = 'Try typing reakt or axos.'; return; }
     const best = KNOWN.map(k => ({ k, ...diff(v, k) })).sort((a, b) => a.n - b.n)[0], near = best.n === 1;
     [...v].forEach((c, i) => { const e = document.createElement(near && best.odd.has(i) ? 'b' : 'span'); e.textContent = c; out.append(e); });
-    say.textContent = best.n === 0 ? `That's the real ${best.k}.` : near ? `One letter off ${best.k}. BOOM STACK adds that to the score.` : 'Not one letter away from any name on this short list.';
+    say.textContent = best.n === 0 ? `That's the real ${best.k}.` : near ? `One letter off ${best.k}, so BOOM STACK adds to its score.` : "That isn't one letter off any name on this short list.";
   };
   pkg.oninput = check; check();
 
@@ -103,7 +103,7 @@
     };
     const tell = () => {
       const x = at(v), w = verdict(v); [...$('scans').children].forEach((b, i) => b.setAttribute('aria-pressed', SCANS[i] === x)); box.classList.toggle('none', !x);
-      say.textContent = x ? x.says : `None of the three scored ${v.toFixed(2)}, but that would be ${w === 'Allow' ? 'an Allow' : 'a ' + w}.`; if (x) rep.innerHTML = x.report;
+      say.textContent = x ? x.says : `None of the three packages scored ${v.toFixed(2)}, but a score like that would be ${w === 'Allow' ? 'an Allow' : 'a ' + w}.`; if (x) rep.innerHTML = x.report;
       wedge.setAttribute('aria-valuenow', Math.round(v * 100)); wedge.setAttribute('aria-valuetext', `${v.toFixed(2)}, ${w}${x ? ', ' + x.name : ''}`);
     };
     const to = (s, snap = .018) => { s = Math.max(0, Math.min(1, s)); const n = SCANS.find(x => Math.abs(x.score - s) < snap); v = Math.round((n ? n.score : s) * 100) / 100; tell(); cancelAnimationFrame(raf); if (reduced) { now = v; return paint(); } const go = () => { now += (v - now) * (drag ? .45 : .16); if (Math.abs(v - now) < .002) now = v; paint(); if (now !== v) raf = requestAnimationFrame(go); }; go(); };
@@ -123,7 +123,7 @@
 
   // Syncro's front door, with its real limits: room for 20 requests, and 2 more places every second. Hold the button and it floods.
   {
-    const PLACES = 20, PER_SECOND = 2, knock = $('knock'), lane = $('lane'), say = $('door-say'), still = matchMedia('(prefers-reduced-motion:reduce)').matches, NS = 'http://www.w3.org/2000/svg', HINT = 'Press once, or hold it down to flood it.';
+    const PLACES = 20, PER_SECOND = 2, knock = $('knock'), lane = $('lane'), say = $('door-say'), still = matchMedia('(prefers-reduced-motion:reduce)').matches, NS = 'http://www.w3.org/2000/svg', HINT = 'Press it once, or hold it down to send a flood.';
     let free = PLACES, then = 0, raf = 0, counts = [0, 0], W = 0, svg, bars = [], hold = 0, wait = 0, x1 = 0, x2 = 0;
     const tell = t => { if (say.textContent !== t) say.textContent = t; }; tell(HINT);
     const fill = () => { const t = performance.now(); free = Math.min(PLACES, free + (t - then) / 1000 * PER_SECOND); then = t; };
@@ -137,14 +137,14 @@
       r.animate(ok ? [{ ...at(0, y, 0), opacity: 0, fill: '#ecdfd3' }, { opacity: 1, offset: .08 }, { fill: '#ecdfd3', offset: .45 }, { fill: '#c5cf94', offset: .6 }, { ...at(W, y, 0), opacity: 1, fill: '#c5cf94', offset: .92 }, { ...at(W, y, 0), opacity: 0, fill: '#c5cf94' }]
         : [{ ...at(0, y, 0), opacity: 0, fill: '#ecdfd3' }, { opacity: 1, offset: .08 }, { ...at(x1 - 8, y, 0), fill: '#ecdfd3', offset: .42, easing: 'cubic-bezier(.2,.8,.4,1)' }, { fill: '#d99c92', offset: .46 }, { ...at(far, y + 16, -140), opacity: 1, fill: '#d99c92', offset: .8 }, { ...at(far - 8, 62, -190), opacity: 0, fill: '#d99c92' }], { duration: T, easing: ok ? 'cubic-bezier(.4,.1,.5,1)' : 'cubic-bezier(.4,.1,.7,1)' }).finished.then(() => r.remove(), () => r.remove());
     };
-    const send = () => { fill(); const ok = free >= 1; if (ok) free--; count(+!ok, ++counts[+!ok]); fly(ok); tell(ok ? 'Let in. The handler still checks its signature.' : '429, too many requests. The handler never hears of it.'); run(); };
+    const send = () => { fill(); const ok = free >= 1; if (ok) free--; count(+!ok, ++counts[+!ok]); fly(ok); tell(ok ? 'This one got in, so the handler checks its signature.' : 'Turned away with a 429, so the handler never runs.'); run(); };
     const stop = () => { clearTimeout(wait); clearInterval(hold); hold = wait = 0; };
     knock.onpointerdown = e => { if (e.button) return; stop(); send(); wait = setTimeout(() => { hold = setInterval(send, 70); }, 260); knock.setPointerCapture(e.pointerId); };
     knock.onpointerup = knock.onpointercancel = knock.onlostpointercapture = stop; knock.oncontextmenu = e => e.preventDefault(); knock.onclick = e => { if (!e.detail) send(); }; // the keyboard only clicks
     addEventListener('blur', stop); addEventListener('hashchange', stop);
     const draw = () => {
       W = lane.clientWidth; if (!W) return; const gap = Math.min(15, W * .46 / PLACES); x1 = W * .5 - gap * 9.5; x2 = W * .5 + gap * 9.5;
-      lane.innerHTML = `<svg viewBox="0 0 ${W} 92" height="92" aria-hidden="true">${Array.from({ length: PLACES }, (_, i) => `<line x1="${x1 + i * gap}" x2="${x1 + i * gap}" y1="8" y2="52"/>`).join('')}<text y="82">${W < 640 ? 'Outside' : 'The internet'}</text><text x="${W / 2}" y="82" text-anchor="middle">${W < 640 ? 'The door' : 'The door, with room for twenty'}</text><text x="${W}" y="82" text-anchor="end">${W < 640 ? 'Handler' : 'Webhook handler'}</text></svg>`;
+      lane.innerHTML = `<svg viewBox="0 0 ${W} 92" height="92" aria-hidden="true">${Array.from({ length: PLACES }, (_, i) => `<line x1="${x1 + i * gap}" x2="${x1 + i * gap}" y1="8" y2="52"/>`).join('')}<text y="82">${W < 640 ? 'Outside' : 'The internet'}</text><text x="${W / 2}" y="82" text-anchor="middle">${W < 640 ? 'API Gateway' : 'API Gateway, with room for twenty'}</text><text x="${W}" y="82" text-anchor="end">${W < 640 ? 'Handler' : 'Webhook handler'}</text></svg>`;
       svg = lane.firstElementChild; bars = [...svg.querySelectorAll('line')]; bars.forEach(b => { b.fat = gap * .62 - 1; }); paint();
     };
     new ResizeObserver(draw).observe(lane);
@@ -224,7 +224,7 @@
   if (!calm) { const come = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.remove('thin'); come.unobserve(x.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: .4 }); all('.card,.next,.contact h2,.seal').forEach(e => { e.classList.add('thin'); come.observe(e); }); }
 
   // The time where I am
-  const tick = () => { $('clock').textContent = `It's ${new Date().toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' })} in Pune.`; }; tick(); setInterval(tick, 20000);
+  const tick = () => { $('clock').textContent = `It's ${new Date().toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' })} here in Pune.`; }; tick(); setInterval(tick, 20000);
 
   addEventListener('hashchange', () => go(false)); go(true); document.documentElement.classList.remove('wait');
 })();

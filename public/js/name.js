@@ -28,7 +28,7 @@ const Name = (() => {
   const h = $('name'), read = $('read');
   h.innerHTML = [TEXT.slice(0, FIRST), TEXT.slice(FIRST)].map(p => `<span aria-hidden="true">${[...p].map(c => `<i>${c}</i>`).join('')}</span>`).join('');
   const L = [...h.querySelectorAll('i')], top = h.firstElementChild;
-  const REST = 'Each letter is one week on GitHub. The more I pushed, the heavier it gets. Drag the frame to go back.', NOW = 53 - N;
+  const REST = "Each letter is a week on GitHub, and it's bolder when I pushed more. Drag the frame to go back.", NOW = 53 - N;
   let pos = NOW, cur = NOW, playing = 0, room = [1e9, 1e9]; // pos is the first week in the frame, cur glides towards it, room is how wide each line may get
   let size = 200;
   const set = first => {
@@ -151,19 +151,19 @@ const Name = (() => {
   const mini = () => $('mini').innerHTML = [...TEXT].map((c, i) => `${i === FIRST ? ' ' : ''}<span style="font-weight:${Math.max(180, at(40 + i)).toFixed(0)}">${c}</span>`).join('');
   function draw() {
     fit(); ribbon(); graph(); mini(); place(); $('total').textContent = total;
-    own.mine(); const [d, n] = [...days].reduce((a, b) => b[1] > a[1] ? b : a); $('best').textContent = `Busiest day: ${date(d)}, with ${n}.`;
+    own.mine(); const [d, n] = [...days].reduce((a, b) => b[1] > a[1] ? b : a); $('best').textContent = `My busiest day was ${date(d)}, with ${n}.`;
   }
 
   // ---- Anyone's GitHub name, weighed the same way
   const API = u => fetch(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(u)}?y=last`).then(r => r.ok ? r.json() : Promise.reject(r.status));
   function yours() {
-    const f = $('yours'), who = $('who'), out = $('who-name'), told = $('who-say'), HOW = 'Same rule as mine: one letter, one week.'; let turn = 0, shown = '', now = null;
+    const f = $('yours'), who = $('who'), out = $('who-name'), told = $('who-say'), HOW = 'It works the same way as mine, with one letter for each week.'; let turn = 0, shown = '', now = null;
     const spell = t => { if (t === shown) return; shown = t; out.innerHTML = [...t].map(c => `<i>${c.replace(/[^\w-]/, '')}</i>`).join(''); out.style.setProperty('--n', Math.max(9, t.length)); };
     const weighed = (list, sum, name) => {
       const last = list.slice(-Math.max(1, name.length)), top = Math.max(20, ...list), lo = thin(); spell(name); void out.offsetWidth;
       [...out.children].forEach((e, i) => { const n = last[i + last.length - name.length] || 0; e.style.transitionDelay = i * 28 + 'ms'; e.style.fontWeight = Math.round(lo + (700 - lo) * Math.pow(Math.log1p(n) / Math.log1p(top), .9)); });
       $('keep').hidden = !name; now = { name, sum };
-      told.innerHTML = `<b>${sum.toLocaleString('en-IN')} contribution${sum === 1 ? '' : 's'}</b> in a year. The last letter is this week.`;
+      told.innerHTML = `<b>${sum.toLocaleString('en-IN')} contribution${sum === 1 ? '' : 's'}</b> in a year, and the last letter is this week.`;
     };
     // Mine waits until somebody gets here, so it doesn't slow the first screen down
     let here = false; const mine = () => weighed(weeks, total, GITHUB.user);
@@ -174,15 +174,15 @@ const Name = (() => {
       const c = Object.assign(document.createElement('canvas'), { width: 1200, height: 630 }), x = c.getContext('2d'), ls = [...out.children].map(e => [e.textContent, e.style.fontWeight]); x.fillStyle = '#2a1f27'; x.fillRect(0, 0, 1200, 630); x.textBaseline = 'alphabetic';
       const font = (w, s) => { x.font = `${w} ${s}px "Montagu Slab"`; }, long = s => ls.reduce((a, [t, w]) => { font(w, s); return a + x.measureText(t).width * .975; }, 0), size = Math.min(260, 200 * 1056 / long(200)); let at = 72;
       x.fillStyle = '#ecdfd3'; for (const [t, w] of ls) { font(w, size); x.fillText(t, at, 330 + size * .2); at += x.measureText(t).width * .975; }
-      x.fillStyle = '#b9a8a6'; font(400, 30); x.fillText(`${now.sum.toLocaleString('en-IN')} contributions in a year on GitHub. One letter, one week.`, 72, 560);
+      x.fillStyle = '#b9a8a6'; font(400, 30); x.fillText(`${now.sum.toLocaleString('en-IN')} contributions in a year on GitHub, with one letter for each week.`, 72, 560);
       c.toBlob(b => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: `${now.name}-weighed.png` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
     };
     who.onfocus = () => who.select();
     f.onsubmit = e => {
       e.preventDefault(); const name = who.value.trim().replace(/^@/, ''), id = ++turn; if (!name) { told.textContent = 'Type a GitHub username first.'; return who.focus(); }
-      if (name.toLowerCase() === GITHUB.user.toLowerCase()) return mine(); told.textContent = 'Asking for the numbers…';
+      if (name.toLowerCase() === GITHUB.user.toLowerCase()) return mine(); told.textContent = 'Getting the numbers…';
       API(name).then(j => { if (id !== turn) return; const c = j.contributions, byWeek = []; c.forEach(x => { const d = toDay(x.date), w = Math.floor((d + 4) / 7); byWeek[w] = (byWeek[w] || 0) + +x.count; }); const list = Object.values(byWeek); weighed(list, +j.total.lastYear || c.reduce((a, x) => a + +x.count, 0), name); })
-        .catch(s => { if (id === turn) told.textContent = s === 404 ? `There's no GitHub user called ${name}.` : 'The numbers didn\'t load. The service may be busy, or blocked on this page. Try again in a minute.'; });
+        .catch(s => { if (id === turn) told.textContent = s === 404 ? `There's no GitHub user called ${name}.` : 'The numbers didn\'t load. The service they come from may be busy, or your browser may be blocking it, so try again in a minute.'; });
     };
     return { mine: () => { if (here && !turn) mine(); } };
   }

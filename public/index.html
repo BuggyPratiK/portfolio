@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pratik Mahajan, set in type</title>
-<meta name="description" content="Backend developer in Pune, working in TypeScript and Python. Projects with architecture diagrams, bugs worth writing up, and a name that gets heavier with every week of commits.">
+<title>Pratik Mahajan, backend developer</title>
+<meta name="description" content="I'm a backend developer in Pune, working in TypeScript and Python. Have a look at how my projects work and the bugs I ran into while building them.">
 <link rel="canonical" href="https://pratikdev.me/">
-<meta property="og:type" content="website"><meta property="og:title" content="Pratik Mahajan, backend developer"><meta property="og:description" content="Backend developer in Pune, working in TypeScript and Python. Projects with architecture diagrams, bugs worth writing up, and a name that gets heavier with every week of commits."><meta property="og:url" content="https://pratikdev.me/"><meta property="og:image" content="https://pratikdev.me/thumb.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The name Pratik Mahajan, set in large letters"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="Pratik Mahajan, backend developer"><meta property="og:description" content="I'm a backend developer in Pune, working in TypeScript and Python. Have a look at how my projects work and the bugs I ran into while building them."><meta property="og:url" content="https://pratikdev.me/"><meta property="og:image" content="https://pratikdev.me/thumb.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The name Pratik Mahajan, set in large letters"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2a1f27">
 <meta name="color-scheme" content="dark">
 <script>/* The page waits for its first layout, a moment, so nothing jumps */ document.documentElement.classList.add('wait'); setTimeout(() => document.documentElement.classList.remove('wait'), 2500);</script>
@@ -32,7 +32,7 @@
 <section class="hero" id="home">
   <h1 id="name" aria-label="Pratik Mahajan"><span>Pratik</span> <span>Mahajan</span></h1>
   <div class="intro">
-    <p>I'm a backend developer in Pune, in my final year of IT. I build event-driven systems in TypeScript that catch duplicates, recover from failures and keep each team's data apart. I also write security tools in Python.</p>
+    <p>Hi, I'm a backend developer in Pune, in my final year of IT. I mostly build event-driven systems in TypeScript that have to deal with duplicates and failures and keep each team's data separate. I also write security tools in Python.</p>
     <div class="row"><a class="btn main" href="#projects">My projects</a><a class="btn" href="resume/Pratik-Mahajan-Resume.pdf" target="_blank" rel="noopener" data-cv data-i="file">Résumé</a><a class="btn" href="https://github.com/BuggyPratiK" data-i="github">GitHub</a></div>
   </div>
   <div class="time">
@@ -48,7 +48,7 @@
     <figure><div class="win" data-trailer="syncro" data-cap="S"></div></figure>
     <div class="about">
       <h3><a href="#syncro" tabindex="-1">Syncro</a></h3>
-      <p>Posts GitHub pushes and pull requests to your team's Discord. It runs on AWS, and only wakes up when somebody pushes.</p>
+      <p>A GitHub App that posts in your team's Discord when someone pushes code or opens a pull request. It's serverless on AWS, which means there's no machine to keep running in between.</p>
       <p class="fact">TypeScript, 960+ tests</p>
       <div class="row"><a class="btn" href="#syncro" aria-label="View details of Syncro">View details</a><a class="ln" href="https://syncro.pratikdev.me" data-i="live">Live</a><a class="ln" href="https://github.com/BuggyPratiK/Syncro" data-i="github">GitHub</a></div>
     </div>
@@ -58,7 +58,7 @@
     <figure><div class="win" data-trailer="boomstack" data-cap="B"></div></figure>
     <div class="about">
       <h3><a href="#boomstack" tabindex="-1">BOOM STACK</a></h3>
-      <p>A Python CLI that reads a package from npm or PyPI without running it, then allows, warns or blocks the install. Two of us built it.</p>
+      <p>A command-line tool that reads npm and PyPI packages before you install them, without running their code, and warns you or blocks the install if one looks malicious. I built it with a teammate.</p>
       <p class="fact">Python, 2,000+ tests</p>
       <div class="row"><a class="btn" href="#boomstack" aria-label="View details of BOOM STACK">View details</a><a class="ln" href="https://boom-stack.vercel.app" data-i="live">Live</a><a class="ln" href="https://github.com/spongebob2005/BoomStack" data-i="github">GitHub</a></div>
     </div>
@@ -76,7 +76,7 @@
     </div>
     <div class="about">
       <h3><a href="#cloud-build" tabindex="-1">Cloud build system</a></h3>
-      <p>Push code, have it built in its own container, and watch the logs while it runs.</p>
+      <p>A build server: you push code, it gets built in its own Docker container, and you can follow the logs in your browser while it runs.</p>
       <div class="row"><a class="btn" href="#cloud-build" aria-label="View details of the cloud build system">View details</a></div>
     </div>
   </article>
@@ -99,40 +99,40 @@
 </section>
 
 <section class="proofs">
-  <div class="top"><div><h2>Proof of work</h2><p>Six bugs, each with the character I remember it by.</p></div><a class="btn" href="#decisions">Design decisions</a></div>
+  <div class="top"><div><h2>Proof of work</h2><p>Six bugs I fixed in Syncro and BOOM STACK, and how each one happened.</p></div><a class="btn" href="#decisions">Design decisions</a></div>
   <div id="glyphs"></div>
 </section>
 </main>
 
 <!-- Syncro -->
 <main data-page="syncro" data-cap="S" hidden>
-<header><a class="back" href="#projects">All projects</a><h1>Syncro</h1><p class="lead">Somebody pushes a commit or opens a pull request, and it turns up in the team's Discord.</p>
+<header><a class="back" href="#projects">All projects</a><h1>Syncro</h1><p class="lead">Syncro is a GitHub App that posts a message in your team's Discord when someone pushes code or opens a pull request.</p>
 <div class="row"><a class="ln" href="https://syncro.pratikdev.me" data-i="live">Live</a><a class="ln" href="https://github.com/BuggyPratiK/Syncro" data-i="github">GitHub</a></div></header>
-<figure class="film-row"><div class="win" data-trailer="syncro" data-cap="S"></div><figcaption><dl class="facts"><div><dt>My part</dt><dd>All of it</dd></div><div><dt>Built with</dt><dd>TypeScript, AWS Lambda, DynamoDB, API Gateway, CDK, React</dd></div><div><dt>Tests</dt><dd>960+</dd></div><div><dt>Now</dt><dd>Live</dd></div></dl><p>One push, slowed down: from the webhook to the message in Discord.</p></figcaption></figure>
-<section class="part"><h2>What it is</h2><div><p>A GitHub App I'm building on my own. It runs on AWS Lambda and keeps everything it knows in one DynamoDB table. When nobody is pushing, nothing is running, so it costs close to nothing to leave on.</p><p>Sending the message was the easy part. Most of the work is in keeping teams apart, keeping their Discord addresses encrypted, and making sure one flood of requests can't run up the bill.</p></div></section>
-<section class="wide how"><div class="top"><h2>How it fits together</h2><p>Heavy names are code I wrote. Thin ones are services it leans on.</p></div><div data-map="syncro"></div></section>
-<section class="part tall"><h2>When Discord is down</h2><div><p>GitHub writes down a failed webhook and moves on. So a small job checks every ten minutes for what failed and has it sent again, five times at most. It waits longer before each one.</p>
+<figure class="film-row"><div class="win" data-trailer="syncro" data-cap="S"></div><figcaption><dl class="facts"><div><dt>My part</dt><dd>All of it</dd></div><div><dt>Built with</dt><dd>TypeScript, AWS Lambda, DynamoDB, API Gateway, CDK, React</dd></div><div><dt>Tests</dt><dd>960+</dd></div><div><dt>Now</dt><dd>Live</dd></div></dl><p>The trailer follows a single push from the webhook to the message in Discord.</p></figcaption></figure>
+<section class="part"><h2>What it is</h2><div><p>I'm building Syncro on my own. It runs on AWS Lambda and keeps its data in a single DynamoDB table, and because Lambda only charges for the time it actually runs, it costs close to nothing when nobody is pushing.</p><p>Sending the message turned out to be the easy part. Most of the work went into keeping teams separate, encrypting their Discord addresses, and making sure a flood of requests can't run up a huge AWS bill.</p></div></section>
+<section class="wide how"><div class="top"><h2>How it fits together</h2><p>The bold names are code I wrote, and the thin ones are services it uses.</p></div><div data-map="syncro"></div></section>
+<section class="part tall"><h2>When Discord is down</h2><div><p>GitHub keeps a list of webhooks that failed, but it doesn't send them again by itself. I added a small job that checks that list every ten minutes and asks GitHub to resend them. It tries up to five times and waits longer before each one:</p>
 <p class="waits" role="img" aria-label="The five waits: 5 minutes, 30 minutes, 2 hours, 6 hours, 12 hours"><span style="font-weight:100">5 min</span><span style="font-weight:240">30 min</span><span style="font-weight:400">2 hours</span><span style="font-weight:550">6 hours</span><span style="font-weight:700">12 hours</span></p></div></section>
-<section class="part"><h2>When somebody floods it</h2><div><p>AWS has no hard limit on spending, and it bills fake requests like real ones. That's why the door is so narrow: two requests a second, and twenty at once at most. One busy hour sends an alert, and three in a row shut the door.</p>
+<section class="part"><h2>When somebody floods it</h2><div><p>AWS doesn't let you set a hard limit on spending, and fake requests cost the same as real ones. That's why API Gateway only lets through two requests a second here, with bursts of up to twenty. If 3,600 requests come in within an hour I get an alert, and after three hours like that in a row the API shuts itself off.</p>
   <div class="door" id="door">
     <div class="row"><button class="btn" id="knock">Send a webhook</button><p id="door-say" aria-live="polite"></p></div>
     <div id="lane"></div>
     <p class="tally"><span><b id="let-in">0</b> let in</span> <span><b id="sent-off">0</b> turned away</span></p>
   </div></div></section>
-<section class="part"><h2>What it can't promise</h2><div><p>If Discord accepts a message and its reply gets lost on the way back, the same message can arrive twice. It's rare, but I know it's there.</p></div></section>
-<section class="part"><h2>Where it stands</h2><div><p>The code is open under AGPL-3.0. Slack and Telegram have a place in it but don't send anything yet.</p></div></section>
-<section class="part"><h2>Why it's built this way</h2><div><p><a href="#decisions">Six design decisions</a>, and what each one costs.</p></div></section>
+<section class="part"><h2>When a message arrives twice</h2><div><p>There's one case I can't rule out. If Discord accepts a message but its reply gets lost on the way back, Syncro thinks the message failed and sends it again, so the team sees it twice. It's rare, but it can happen.</p></div></section>
+<section class="part"><h2>Where it stands</h2><div><p>It's live, and the code is open source under AGPL-3.0. I've left room in it for Slack and Telegram, but only Discord works right now.</p></div></section>
+<section class="part"><h2>Why it's built this way</h2><div><p>I wrote up <a href="#decisions">six design decisions</a> from Syncro and BOOM STACK, including the downsides.</p></div></section>
 <section class="part"><h2>Bugs I wrote up</h2><div class="rel" data-rel="Syncro"></div></section>
 <a class="next" href="#boomstack" data-cap="B"><span>Next project</span><b>BOOM STACK</b></a>
 </main>
 
 <!-- BOOM STACK -->
 <main data-page="boomstack" data-cap="B" hidden>
-<header><a class="back" href="#projects">All projects</a><h1>BOOM STACK</h1><p class="lead">Installing a package can run code you've never read. BOOM STACK reads it first.</p>
+<header><a class="back" href="#projects">All projects</a><h1>BOOM STACK</h1><p class="lead">BOOM STACK checks npm and PyPI packages before you install them, because just installing one can already run code on your machine.</p>
 <div class="row"><a class="ln" href="https://boom-stack.vercel.app" data-i="live">Live</a><a class="ln" href="https://github.com/spongebob2005/BoomStack" data-i="github">GitHub</a></div></header>
-<figure class="film-row"><div class="win" data-trailer="boomstack" data-cap="B"></div><figcaption><dl class="facts"><div><dt>My part</dt><dd>The scanner and the install gates</dd></div><div><dt>Built with</dt><dd>Python, Click, tree-sitter, OSV, pytest</dd></div><div><dt>Tests</dt><dd>2,000+</dd></div><div><dt>Now</dt><dd>A working prototype, for npm and PyPI</dd></div></dl></figcaption></figure>
-<section class="part"><h2>How it decides</h2><div><p>It looks up the exact version on a public list of known malicious packages. If it's there, nothing gets downloaded. If it isn't, the scanner checks the file is the one the registry says it is and reads it in memory, without running any of it.</p><p>Install scripts, disguised code and names that sit one letter from a famous package all add to a score. The score decides whether you can install it.</p></div></section>
-<section class="wide how"><div class="top"><h2>How an npm scan runs</h2><p>Heavy names are the scanner. Thin ones are other people's services.</p></div><div data-map="boomstack"></div></section>
+<figure class="film-row"><div class="win" data-trailer="boomstack" data-cap="B"></div><figcaption><dl class="facts"><div><dt>My part</dt><dd>The scanner and the install gates</dd></div><div><dt>Built with</dt><dd>Python, Click, tree-sitter, OSV, pytest</dd></div><div><dt>Tests</dt><dd>2,000+</dd></div><div><dt>Now</dt><dd>Working prototype for npm and PyPI</dd></div></dl></figcaption></figure>
+<section class="part"><h2>How it decides</h2><div><p>First it looks up the exact version in OSV, a public database of known malicious packages, and if it's listed there nothing gets downloaded. Otherwise the scanner downloads the file into memory, checks that it's the same one the registry published, and reads through it without running any of it.</p><p>Things like install scripts, disguised code or a name that's one letter off a popular package all add to a risk score, and that score decides whether you can install it.</p></div></section>
+<section class="wide how"><div class="top"><h2>How an npm scan runs</h2><p>The bold names are parts of the scanner, and the thin ones are things it talks to.</p></div><div data-map="boomstack"></div></section>
 <section class="wide"><h2>What it tells you</h2></section>
 <div class="score" id="score">
   <p class="verdict" aria-hidden="true"><span id="word">Warn</span><span id="num">0.49</span></p>
@@ -142,20 +142,20 @@
   <pre id="report" tabindex="0" aria-label="The scanner's own report"></pre>
 </div>
 <section class="part tall"><h2>One letter off</h2><div><label for="pkg">Type a package name</label><input id="pkg" value="expresz" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="18">
-<p class="typo" id="typo" aria-hidden="true"></p><p id="typo-say" aria-live="polite"></p><p class="fine">A small copy of one check, with 24 names. The real one compares against 430 from npm and 597 from PyPI.</p></div></section>
-<section class="part"><h2>When it's a Python package</h2><div><p>A Python package can run code before you ever use it: when pip builds it, when Python starts, and when you import it. So the scanner works out which files run at those moments, and what they do counts the most. Compiled code is the part it can't read.</p></div></section>
-<section class="part"><h2>What pip brings along</h2><div><p>One package usually pulls in others. Before a pip install, it asks pip for the whole list and scans every package on it. One bad answer holds up the whole install.</p><p>If it goes ahead, pip may only use the exact files that were scanned. Afterwards the scanner looks at what was really installed, and the run fails if anything else changed.</p></div></section>
-<section class="part"><h2>When an app talks to an AI</h2><div><p>There's also a small gateway that runs on your own machine. An app sends its AI calls through it, and passwords and personal data are swapped for placeholders before they leave. The answer gets the real values back.</p><p>It only protects apps that are pointed at it, and it can miss things without a fixed shape, such as names.</p></div></section>
-<section class="part"><h2>Who did what</h2><div><p>It's our final-year project, and two of us wrote it. The scanner and the install gates are mine. <a href="https://github.com/spongebob2005">My teammate</a> built the website, the AI gateway and the test on real packages.</p></div></section>
-<section class="part"><h2>Where it stands</h2><div><p>We tried it on 2,317 real packages, malicious and harmless ones. It still misses many of the malicious ones, so an Allow is a hint and not a promise. <a href="https://github.com/spongebob2005/BoomStack/blob/main/docs/evaluation.md">All the numbers are in the repository.</a></p><p>With npm it scans the package you name, but not yet the ones that package pulls in. The score limits are still set by hand.</p></div></section>
-<section class="part"><h2>Why it's built this way</h2><div><p><a href="#decisions">Six design decisions</a>, and what each one costs.</p></div></section>
+<p class="typo" id="typo" aria-hidden="true"></p><p id="typo-say" aria-live="polite"></p><p class="fine">This is a small copy of the real check and only has 24 names. The scanner itself compares against 430 names from npm and 597 from PyPI.</p></div></section>
+<section class="part"><h2>When it's a Python package</h2><div><p>A Python package can run its code earlier than you'd think: while pip is building it, when Python starts up, or as soon as you import it. The scanner works out which files run at those points and gives them the most weight in the score. It can't read compiled code, though.</p></div></section>
+<section class="part"><h2>What pip brings along</h2><div><p>Installing one package usually pulls in several others. Before a pip install, BOOM STACK asks pip for the full list and scans everything on it, and one bad result is enough to hold up the whole install.</p><p>If the install goes ahead, pip is only allowed to use the exact files that were scanned. Afterwards the scanner checks what actually got installed, and the run fails if anything else changed.</p></div></section>
+<section class="part"><h2>When an app talks to an AI</h2><div><p>There's also a small gateway that runs on your own machine. If an app sends its AI calls through it, passwords and personal data get replaced with placeholders before they leave, and the real values are put back into the answer.</p><p>It only helps with apps that are set up to use it, and it can miss things that don't follow a fixed format, like names.</p></div></section>
+<section class="part"><h2>Who did what</h2><div><p>This is our final-year project, and there are two of us. I wrote the scanner and the install gates, and <a href="https://github.com/spongebob2005">my teammate</a> built the website, the AI gateway and the tests on real packages.</p></div></section>
+<section class="part"><h2>Where it stands</h2><div><p>We tried it on 2,317 real packages, some malicious and some harmless. It still misses many of the malicious ones, so please don't treat an Allow as proof that a package is safe. <a href="https://github.com/spongebob2005/BoomStack/blob/main/docs/evaluation.md">All the numbers are in the repository.</a></p><p>For npm it only scans the package you name. The packages that one depends on aren't covered yet, and the limits for a warning and a block are still set by hand.</p></div></section>
+<section class="part"><h2>Why it's built this way</h2><div><p>I wrote up <a href="#decisions">six design decisions</a> from Syncro and BOOM STACK, including the downsides.</p></div></section>
 <section class="part"><h2>Bugs I wrote up</h2><div class="rel" data-rel="BOOM STACK"></div></section>
 <a class="next light" href="#cloud-build" data-cap="C"><span>Next project</span><b>Cloud build system</b></a>
 </main>
 
 <!-- Cloud build system -->
 <main data-page="cloud-build" data-cap="C" hidden>
-<header><a class="back" href="#projects">All projects</a><h1 class="light">Cloud build system</h1><p class="lead">Push code, have it built in its own container, and watch the logs line by line while it runs.</p></header>
+<header><a class="back" href="#projects">All projects</a><h1 class="light">Cloud build system</h1><p class="lead">A build server: you push code, it gets built in its own Docker container, and you can watch the logs line by line while it runs.</p></header>
 <section class="wide how"><div class="top"><h2>How it's laid out</h2></div><div data-map="cloud"></div></section>
 <section class="part"><h2>What goes into it</h2><div class="uses" data-uses="c"></div></section>
 <section class="part"><h2>Where it stands</h2><div><p>In progress.</p></div></section>
@@ -164,29 +164,29 @@
 
 <!-- Proof of work -->
 <main data-page="proof" hidden>
-<header><h1>Proof of work</h1><p class="lead">Six bugs from Syncro and BOOM STACK: what broke, why, and what I changed.</p><div class="rail" id="rail" role="navigation" aria-label="Write-ups"></div></header>
+<header><h1>Proof of work</h1><p class="lead">These are six bugs I fixed in Syncro and BOOM STACK. Each one links to the commit and shows a bit of the code.</p><div class="rail" id="rail" role="navigation" aria-label="Write-ups"></div></header>
 <div id="posts"></div>
 </main>
 
 <!-- Design decisions -->
 <main data-page="decisions" hidden>
-<header><h1>Design decisions</h1><p class="lead">Six choices from Syncro and BOOM STACK, why I made them, and what each one costs. Heavy is what I built. Thin is the other way to do it.</p></header>
-<section class="part pick"><div><h2><b>A claim that expires</b> <span>over a lock that stays</span></h2><p class="by">Syncro. Idempotency, leases</p></div><div><p>GitHub can send the same webhook twice, so each delivery is claimed in DynamoDB before anything else happens. But a Lambda can die halfway, and a claim that never ends would lose that message for good. So the claim runs out after 60 seconds, four times as long as the Lambda may run.</p><p><b>The cost.</b> After a crash, nobody can pick that message up for a minute.</p><div class="row"><a class="ln" href="https://github.com/BuggyPratiK/Syncro/blob/172955599544a1f01cf7a7496961712a03913e0c/src/db/operations/delivery.ops.ts" data-i="github">The claim</a></div></div></section>
-<section class="part pick"><div><h2><b>GitHub's own list</b> <span>over a queue of my own</span></h2><p class="by">Syncro. Failure recovery, retries with backoff</p></div><div><p>When a message fails, Syncro doesn't store it for later. It reads GitHub's list of deliveries and asks for the failed ones again. That list also has the webhooks that never reached my code, and a queue behind my code would never see those.</p><p><b>The cost.</b> It only looks back 24 hours, and a failed message waits at least five minutes.</p><div class="row"><a class="ln" href="https://github.com/BuggyPratiK/Syncro/blob/172955599544a1f01cf7a7496961712a03913e0c/src/recovery/redeliver.ts" data-i="github">The recovery job</a></div></div></section>
-<section class="part pick"><div><h2><b>One table</b> <span>over a table for each kind of thing</span></h2><p class="by">Syncro. Single-table design</p></div><div><p>Teams, repositories, claims and history all live in one DynamoDB table. One index serves the lists of repositories, GitHub accounts and history, so there's one thing to secure and look after.</p><p><b>The cost.</b> I had to know the questions before I chose the keys. A new kind of question may need a new index.</p><div class="row"><a class="ln" href="https://github.com/BuggyPratiK/Syncro/blob/172955599544a1f01cf7a7496961712a03913e0c/src/db/table.ts" data-i="github">The keys</a></div></div></section>
-<section class="part pick"><div><h2><b>“Not found”</b> <span>over “not yours”</span></h2><p class="by">Syncro. Multi-tenancy, strong consistency</p></div><div><p>If you ask for another team's workspace, Syncro says it doesn't exist. “That's not yours” would tell a stranger that it does. Membership is read fresh on every request, so somebody who was removed is out on their next one.</p><p><b>The cost.</b> If you really did lose access, the message doesn't say why.</p><div class="row"><a class="ln" href="https://github.com/BuggyPratiK/Syncro/blob/172955599544a1f01cf7a7496961712a03913e0c/src/tenancy/context.ts" data-i="github">The membership check</a></div></div></section>
-<section class="part pick"><div><h2><b>No, when in doubt</b> <span>over yes, to keep things moving</span></h2><p class="by">Both projects. Fail-safe defaults, rate limiting</p></div><div><p>If Syncro's dashboard can't reach its request counter, it turns the request down and doesn't skip the limit. If BOOM STACK can't finish a scan, the answer is a warning, or a block in CI. It never comes out as clean.</p><p><b>The cost.</b> When a small part breaks, people who did nothing wrong have to wait.</p><div class="row"><a class="ln" href="https://github.com/BuggyPratiK/Syncro/blob/172955599544a1f01cf7a7496961712a03913e0c/src/ratelimit/rate-limit.ts" data-i="github">The rate limiter</a><a class="ln" href="https://github.com/spongebob2005/BoomStack/blob/5247e9787ba1ec8d657adcfacc73e1e485a592c8/src/boomstack/policy/default_policy.toml" data-i="github">The policy</a></div></div></section>
-<section class="part pick"><div><h2><b>Processes</b> <span>over threads</span></h2><p class="by">BOOM STACK. Parallel work, isolation</p></div><div><p>A pip install can bring many packages, so several are scanned at once, each in a process of its own. Python's threads take turns, so they wouldn't make this faster. And a file that crashes the parser costs one scan, not all of them.</p><p><b>The cost.</b> Every process has to start up first, and its answer has to be passed back as text.</p><div class="row"><a class="ln" href="https://github.com/spongebob2005/BoomStack/blob/5247e9787ba1ec8d657adcfacc73e1e485a592c8/src/boomstack/workers.py" data-i="github">The workers</a></div></div></section>
+<header><h1>Design decisions</h1><p class="lead">Six decisions from Syncro and BOOM STACK, with my reasons and the downsides. In each title, the bold part is what I went with and the thin part is what I could have done instead.</p></header>
+<section class="part pick"><div><h2><b>A claim that expires</b> <span>instead of a permanent lock</span></h2><p class="by">Syncro: idempotency, leases</p></div><div><p>GitHub can send the same webhook twice, so Syncro claims each delivery in DynamoDB before doing anything else with it. But a Lambda can die halfway through, and if its claim never expired, that message would be lost for good. That's why a claim only lasts 60 seconds, which is four times as long as the Lambda is allowed to run.</p><p>The downside is that after a crash, nothing can pick that message up again for a minute.</p><div class="row"><a class="ln" href="https://github.com/BuggyPratiK/Syncro/blob/172955599544a1f01cf7a7496961712a03913e0c/src/db/operations/delivery.ops.ts" data-i="github">The claim</a></div></div></section>
+<section class="part pick"><div><h2><b>GitHub's own list</b> <span>instead of my own queue</span></h2><p class="by">Syncro: failure recovery, retries with backoff</p></div><div><p>When a message fails, Syncro doesn't store it to retry later. GitHub already keeps a list of every delivery, and Syncro just reads that and asks for the failed ones again. The list also includes webhooks that never reached my code at all, and a queue of my own would have missed those.</p><p>It does mean Syncro only looks back 24 hours, and a failed message waits at least five minutes before it's sent again.</p><div class="row"><a class="ln" href="https://github.com/BuggyPratiK/Syncro/blob/172955599544a1f01cf7a7496961712a03913e0c/src/recovery/redeliver.ts" data-i="github">The recovery job</a></div></div></section>
+<section class="part pick"><div><h2><b>One table</b> <span>instead of one for each type of data</span></h2><p class="by">Syncro: single-table design</p></div><div><p>Teams, repositories, claims and history are all in one DynamoDB table. A single index covers the lists of repositories, GitHub accounts and history, and I only have one table to secure and look after.</p><p>The catch is that I had to know which queries I'd need before I could choose the keys, and a new kind of query later on may need another index.</p><div class="row"><a class="ln" href="https://github.com/BuggyPratiK/Syncro/blob/172955599544a1f01cf7a7496961712a03913e0c/src/db/table.ts" data-i="github">The keys</a></div></div></section>
+<section class="part pick"><div><h2><b>“Not found”</b> <span>instead of “not yours”</span></h2><p class="by">Syncro: multi-tenancy, strong consistency</p></div><div><p>If you ask for another team's workspace, Syncro says it doesn't exist, because an answer like “that's not yours” would confirm to an outsider that it does. Membership is also read fresh from the database on every request, and someone who gets removed loses access on their next one.</p><p>It can be confusing if you really did lose access, since the message won't tell you that.</p><div class="row"><a class="ln" href="https://github.com/BuggyPratiK/Syncro/blob/172955599544a1f01cf7a7496961712a03913e0c/src/tenancy/context.ts" data-i="github">The membership check</a></div></div></section>
+<section class="part pick"><div><h2><b>Saying no when unsure</b> <span>instead of letting it through</span></h2><p class="by">Both projects: fail-safe defaults, rate limiting</p></div><div><p>Syncro's dashboard counts requests to limit how many each person can make. If it can't reach that counter, it turns the request down, because otherwise the limit would stop working whenever the counter did. BOOM STACK does something similar: if it can't finish a scan, you get a warning (or a block in CI) and never a clean result.</p><p>Of course, that also means that when something small breaks, people who did nothing wrong have to wait until it's back.</p><div class="row"><a class="ln" href="https://github.com/BuggyPratiK/Syncro/blob/172955599544a1f01cf7a7496961712a03913e0c/src/ratelimit/rate-limit.ts" data-i="github">The rate limiter</a><a class="ln" href="https://github.com/spongebob2005/BoomStack/blob/5247e9787ba1ec8d657adcfacc73e1e485a592c8/src/boomstack/policy/default_policy.toml" data-i="github">The policy</a></div></div></section>
+<section class="part pick"><div><h2><b>Processes</b> <span>instead of threads</span></h2><p class="by">BOOM STACK: parallel work, isolation</p></div><div><p>A pip install can bring in a lot of packages, so BOOM STACK scans several at once and gives each one its own process. Threads wouldn't have made it any faster, because Python only runs one of them at a time. Separate processes also mean that if a file crashes the parser, I only lose that one scan.</p><p>On the other hand, every process takes a moment to start, and its result has to be sent back as text.</p><div class="row"><a class="ln" href="https://github.com/spongebob2005/BoomStack/blob/5247e9787ba1ec8d657adcfacc73e1e485a592c8/src/boomstack/workers.py" data-i="github">The workers</a></div></div></section>
 </main>
 
 <!-- Every page -->
 <section class="contact" id="contact" aria-labelledby="talk">
   <h2 id="talk">Let's talk</h2>
-  <p>I'm looking for a first job in backend, distributed systems or DevOps.</p>
+  <p>I'm looking for my first job in backend, distributed systems or DevOps. If you're hiring, or just want to ask about something on here, send me an email.</p>
   <p class="clock" id="clock"></p>
   <div class="row"><a class="btn main" href="mailto:pratikmahajan6424@gmail.com" data-i="gmail">Email me</a><a class="btn" href="https://cal.com/buggypratik/30min" target="_blank" rel="noopener" data-i="calendar">Book a call</a><button class="btn" id="copy"><span>Copy my email</span><span>Copied</span></button></div>
   <div class="row links"><a class="ln" href="resume/Pratik-Mahajan-Resume.pdf" target="_blank" rel="noopener" data-cv data-i="file">Résumé</a><a class="ln" href="https://github.com/BuggyPratiK" data-i="github">GitHub</a><a class="ln" href="https://www.linkedin.com/in/pratik-mahajan-6819a925a/" data-i="linkedin">LinkedIn</a><a class="ln" href="https://x.com/BuggyPratiK" data-i="x" aria-label="BuggyPratiK on X">BuggyPratiK</a><a class="ln" href="https://buymeacoffee.com/buggypratik" data-i="buymeacoffee">Buy me a coffee</a></div>
-  <footer><span class="mini" id="mini" aria-hidden="true"></span><span>Next week my name will look different.</span><span class="rights">© 2026 Pratik Mahajan. All rights reserved.</span></footer>
+  <footer><span class="mini" id="mini" aria-hidden="true"></span><span>My name will look a bit different next week.</span><span class="rights">© 2026 Pratik Mahajan. All rights reserved.</span></footer>
 </section>
 
 <!-- The resume, one whole page at a time. The picture is only fetched when this opens -->

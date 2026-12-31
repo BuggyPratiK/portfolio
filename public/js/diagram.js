@@ -6,7 +6,7 @@
   document.querySelectorAll('[data-map]').forEach(root => {
     const { nodes, wires, cases } = DIAGRAMS[root.dataset.map], list = wires.map(split);
     root.innerHTML = `<div class="board"><svg class="wires" aria-hidden="true"></svg>${Object.entries(nodes).map(([id, n]) => `<div class="node${n.own ? ' own' : ''}" data-n="${id}" style="--a:${n.at};--p:${n.phone}"><b>${n.name}</b><span>${n.says}</span></div>`).join('')}</div>
-      ${cases[1] ? `<p class="ask">Pick something that goes wrong and see where it stops.</p><div class="row cases" role="group" aria-label="What happens when">${cases.map((c, i) => `<button class="btn" aria-pressed="${!i}">${c.name}</button>`).join('')}</div><p class="case" aria-live="polite">${cases[0].says}</p>` : ''}`;
+      ${cases[1] ? `<p class="ask">Choose a case to see what happens and where it stops.</p><div class="row cases" role="group" aria-label="What happens when">${cases.map((c, i) => `<button class="btn" aria-pressed="${!i}">${c.name}</button>`).join('')}</div><p class="case" aria-live="polite">${cases[0].says}</p>` : ''}`;
     const board = root.firstElementChild, svg = board.firstElementChild, el = id => board.querySelector(`[data-n="${id}"]`), say = root.lastElementChild;
     let now = cases[0]; const STEP = Math.max(110, 260 - 12 * list.length); // longer routes run a little faster
 
