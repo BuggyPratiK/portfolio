@@ -224,6 +224,7 @@
   if (!calm) { const come = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.remove('thin'); come.unobserve(x.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: .4 }); all('.card,.next,.contact h2,.seal').forEach(e => { e.classList.add('thin'); come.observe(e); }); }
 
   // The time where I am
+  $('year').textContent = new Date().toLocaleDateString('en-GB', { year: 'numeric', timeZone: 'Asia/Kolkata' }); // the year in the HTML is only for visitors without JavaScript
   const tick = () => { $('clock').textContent = `It's ${new Date().toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' })} here in Pune.`; }; tick(); setInterval(tick, 20000);
 
   addEventListener('hashchange', () => go(false)); go(true); document.documentElement.classList.remove('wait');
