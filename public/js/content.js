@@ -3,7 +3,7 @@
 // Trailers. To swap a film, replace the files in video/ or change the names here. Nothing loads until somebody presses play.
 // "note" is the line under the window. Leave a project out and its window says "Trailer soon".
 const TRAILERS = {
-  syncro: { video: 'video/syncro.mp4', poster: 'video/syncro.jpg', alt: 'A frame from the Syncro trailer: a push passes under a gate, with the words Signed, or stopped.', length: '36 seconds', peek: 'video/syncro-peek.mp4' },
+  syncro: { video: 'video/syncro.mp4', poster: 'video/syncro.jpg', alt: 'A frame from the Syncro trailer: at night, an owl pushes an envelope through the letterbox of a blue door with a Discord sign.', length: '61 seconds', peek: 'video/syncro-peek.mp4' },
   boomstack: { video: 'video/boomstack.mp4', poster: 'video/boomstack.jpg', alt: 'A frame from the BOOM STACK trailer: the logo, and the words Stop it before it runs.', length: '98 seconds', note: 'The terminal in the trailer shows an early version, and the scanner does more now. The AI part works too, as long as an app sends its calls through it.', peek: 'video/boomstack-peek.mp4' },
 };
 
